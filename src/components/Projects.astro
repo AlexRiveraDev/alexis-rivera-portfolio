@@ -1,0 +1,176 @@
+---
+import ProjectCover from './ProjectCover.astro';
+import type { Locale } from '../data/locales';
+import { projectUi } from '../data/project-ui';
+import { projectsFor } from '../data/projects';
+import './projects.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = projectUi[locale];
+const categories = Object.entries(text.categories);
+const views = Object.entries(text.views);
+
+const collection = [...projectsFor(locale)].sort((a, b) => a.order - b.order);
+const projectData = JSON.stringify(collection).replaceAll('<', '\\u003c');
+---
+<section class="portfolio-projects" id="proyectos" aria-labelledby="projects-title" data-projects
+  data-locale={locale} data-asset-base={import.meta.env.BASE_URL}>
+  <div class="projects-container">
+    <header class="projects-intro">
+      <div>
+        <p class="projects-eyebrow">{text.eyebrow}</p>
+        <h2 id="projects-title">{text.title}</h2>
+      </div>
+      <p class="projects-intro-copy">{text.intro}</p>
+    </header>
+
+    <div class="project-category-tabs" role="tablist" aria-label={text.categoryTabs}>
+      {categories.map(([id, label], index) => (
+        <button class="project-category" type="button" role="tab" id={`category-tab-${id}`}
+          aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`category-panel-${id}`}
+          tabindex={index === 0 ? 0 : -1} data-category={id}>{label}</button>
+      ))}
+    </div>
+
+    {categories.map(([id, label], index) => {
+      const entries = collection.filter((project) => project.category === id);
+      const initial = entries[0];
+      const total = entries.length;
+      return (
+        <div role="tabpanel" id={`category-panel-${id}`} aria-labelledby={`category-tab-${id}`} hidden={index !== 0}>
+          {id === 'web' && initial && (
+            <div role="region" aria-roledescription={text.carousel} aria-label={text.carouselLabel} data-carousel>
+              <div class="project-stage">
+                {entries.map((project, index) => {
+                  const offset = index > Math.floor(total / 2) ? index - total : index;
+                  return (
+                    <div class="project-slide" data-slide={project.id} data-offset={offset}>
+                      <button type="button" class="project-slide-button"
+                        aria-label={index === 0 ? text.caseLabel(project.title) : text.selectLabel(project.title)}
+                        tabindex={index === 0 ? 0 : -1}>
+                        <ProjectCover image={project.cover} title={project.title} carousel eager={Math.abs(offset) <= 2} priority={index === 0} />
+                        <span class="project-reflection" aria-hidden="true">
+                          <ProjectCover image={project.cover} title={project.title} carousel />
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+                <button class="project-arrow project-previous" type="button" aria-label={text.previous} data-step="-1" hidden={total < 2}>←</button>
+                <button class="project-arrow project-next" type="button" aria-label={text.next} data-step="1" hidden={total < 2}>→</button>
+              </div>
+
+              <div class="project-active-content">
+                <h3 data-carousel-title aria-live="polite">{initial.title}</h3>
+                <p data-carousel-summary>{initial.summary}</p>
+                <ul class="project-tags" data-carousel-tags aria-label={text.technologies}>
+                  {initial.technologies.slice(0, 3).map((technology) => <li>{technology}</li>)}
+                </ul>
+                <button class="project-primary" type="button" data-open-case={initial.id}>{text.caseStudy} <span class="project-external-arrow" aria-hidden="true">↗</span></button>
+              </div>
+
+              <div class="project-carousel-footer">
+                <div class="project-carousel-position">
+                  <span class="project-counter" data-counter aria-hidden="true">{`01 / ${String(total).padStart(2, '0')}`}</span>
+                  <progress class="project-progress" value="1" max={total} aria-label={text.positionLabel}
+                    aria-valuetext={text.position(1, total)} data-carousel-progress></progress>
+                  <button class="project-autoplay" type="button" aria-label={text.pause.label}
+                    data-autoplay-toggle hidden>{text.pause.text}</button>
+                </div>
+                <button class="project-outlined" type="button" aria-controls="projects-catalog"
+                  aria-expanded="false" data-catalog-open>{text.viewAll} ({total})</button>
+              </div>
+            </div>
+          )}
+
+          {entries.length > 0 ? (
+            <div
+              class="projects-catalog"
+              id={id === 'web' ? 'projects-catalog' : undefined}
+              data-catalog={id === 'web' ? '' : undefined}
+              hidden={id === 'web'}
+            >
+              <div class="projects-catalog-header">
+                <h3 tabindex="-1" data-catalog-title>{id === 'web' ? text.catalog : label} <span>({entries.length})</span></h3>
+                {id === 'web' && <button class="project-outlined" type="button" data-catalog-close><span aria-hidden="true">←</span> {text.back}</button>}
+              </div>
+              <ul class="projects-grid">
+                {entries.map((project) => (
+                  <li>
+                    <button class="project-grid-card" type="button" data-open-case={project.id}
+                      aria-label={text.caseLabel(project.title)}>
+                      <ProjectCover image={project.cover} title={project.title} />
+                      <span class="project-grid-copy">
+                        <strong>{project.title}</strong>
+                        <span>{project.summary}</span>
+                        <span class="project-card-arrow project-external-arrow" aria-hidden="true">↗</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div class="projects-empty">
+              <h3>{label}</h3>
+              <p>{text.empty}</p>
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  <dialog class="project-dialog" aria-labelledby="project-dialog-title" data-project-dialog>
+    <div class="project-dialog-frame">
+      <header class="project-dialog-header">
+        <p>{text.project} <span aria-hidden="true">/</span> <span data-dialog-category>{text.categories.web}</span></p>
+        <button class="project-close" type="button" aria-label={text.close} data-dialog-close autofocus>×</button>
+      </header>
+      <div class="project-dialog-tabs" role="tablist" aria-label={text.viewTabs}>
+        {views.map(([id, label], index) => (
+          <button type="button" role="tab" id={`project-tab-${id}`}
+            aria-controls={`project-view-${id}`} aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1} data-dialog-tab={id}>{label}</button>
+        ))}
+      </div>
+
+      <div class="project-dialog-body">
+        <section class="project-dialog-info" id="project-view-info" data-dialog-view="info">
+          <span class="project-sector" data-dialog-sector></span>
+          <h3 id="project-dialog-title" data-dialog-title></h3>
+          <h4 id="project-description-label">{text.description}</h4>
+          <div class="project-description" tabindex="0" role="region" aria-labelledby="project-description-label"
+            data-dialog-description></div>
+
+          <dl class="project-facts">
+            <div><dt>{text.type}</dt><dd data-dialog-type></dd></div>
+            <div><dt>{text.sector}</dt><dd data-dialog-field-sector></dd></div>
+          </dl>
+          <ul class="project-tags" data-dialog-tags aria-label={text.technologies}></ul>
+          <a class="project-outlined project-visit" target="_blank" rel="noopener" hidden data-dialog-link>{text.visit} <span class="project-external-arrow" aria-hidden="true">↗</span></a>
+        </section>
+
+        {views.slice(1).map(([id, label]) => (
+          <section class:list={['project-capture-pane', `project-capture-${id}`]} id={`project-view-${id}`} data-dialog-view={id}>
+            <h4 id={`project-capture-heading-${id}`}>{label}</h4>
+            <div class="project-capture-scroll" tabindex="0" role="region" aria-labelledby={`project-capture-heading-${id}`}
+              data-dialog-image={id}></div>
+          </section>
+        ))}
+
+        <p class="project-capture-hint">{text.hint}</p>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" is:inline set:html={projectData} data-project-data></script>
+</section>
+
+<script>
+  import { initializeProjects } from '../scripts/projects';
+  document.querySelectorAll<HTMLElement>('[data-projects]').forEach(initializeProjects);
+</script>

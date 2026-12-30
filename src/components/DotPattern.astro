@@ -1,0 +1,21 @@
+---
+interface Props {
+  className?: string;
+}
+
+const { className } = Astro.props;
+const rings = Array.from({ length: 24 }, (_, index) => ({
+  rx: 18 + index * 16,
+  ry: 12 + index * 10,
+  size: 1.2 + index * 0.058,
+  spacing: 6 + index * 0.82,
+  offset: index * 3.7,
+}));
+---
+
+<svg class={className} viewBox="0 0 520 380" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+  {rings.map(({ rx, ry, size, spacing, offset }) => (
+    <ellipse cx="450" cy="68" {rx} {ry} stroke-width={size.toFixed(2)}
+      stroke-dasharray={`.01 ${spacing.toFixed(2)}`} stroke-dashoffset={offset.toFixed(1)} />
+  ))}
+</svg>

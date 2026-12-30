@@ -1,0 +1,869 @@
+[
+  {
+    "id": "eurolab",
+    "order": 1,
+    "category": "web",
+    "title": "Eurolab",
+    "summary": "E-commerce y captación de distribuidores",
+    "description": [
+      "Desarrollé una tienda online para Eurolab, marca que comercializa productos anabólicos y SARMs para el mercado del fisicoculturismo. El proyecto combina una identidad visual de alto contraste con una estructura orientada a la consulta de productos, la compra y la captación de distribuidores.",
+      "Catálogo y carrito de compra: tarjetas con imagen, nombre, precio y acciones de compra para facilitar la selección de productos.",
+      "Captación de distribuidores: sección dedicada a presentar la oportunidad de distribución y canalizar interesados hacia el contacto comercial.",
+      "Promociones y paquetes: presentación de combinaciones de productos y ofertas destacadas desde la página principal.",
+      "Información sobre autenticidad: sección explicativa para orientar al comprador sobre la identificación de productos originales.",
+      "Diseño visual personalizado: composición en negro y dorado, recursos gráficos y bloques promocionales que trasladan la identidad del empaque a la experiencia digital.",
+      "Contenido y confianza: integración de artículos y testimonios para complementar el catálogo y ofrecer más contexto sobre la marca.",
+      "Librerías detectadas: Lenis · Leaflet."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Fitness y fisicoculturismo",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    "url": "https://eurolab.co",
+    "cover": {
+      "src": "proyectos/eurolab/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/eurolab/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/eurolab/escritorio.webp",
+      "width": 1828,
+      "height": 12338
+    },
+    "mobile": {
+      "src": "proyectos/eurolab/movil.webp",
+      "width": 780,
+      "height": 12282
+    }
+  },
+  {
+    "id": "german-labs",
+    "order": 2,
+    "category": "web",
+    "title": "German Labs",
+    "summary": "E-commerce e integración comercial con Kommo",
+    "description": [
+      "Desarrollé con Next.js una tienda online para The German Labs, marca de productos para el mercado del fisicoculturismo, con un catálogo que incluye SARMs como Andarine. El proyecto combina presentación de productos, captación de interesados y conexión con Kommo para apoyar la operación comercial.",
+      "Integración con Kommo: conexión de la web con el CRM para apoyar la gestión comercial y el seguimiento de información de inventario y existencias.",
+      "Exploración de productos por pestañas: bloque que organiza imagen, especificaciones, descripción y acciones de compra por producto, facilitando la consulta desde la página principal.",
+      "Captación mediante catálogo: formulario de nombre y correo electrónico asociado a la descarga del catálogo para registrar potenciales compradores.",
+      "Catálogo y carrito de compra: presentación de productos destacados con imágenes, nombres y precios, acompañada de accesos a sus fichas y acciones para agregarlos al carrito.",
+      "Promociones y paquetes: espacios para destacar ofertas y combinaciones de productos durante el recorrido.",
+      "Acceso a validación: sección que dirige al comprador hacia la verificación de sus productos.",
+      "Identidad visual personalizada: composición en verde y blanco, imágenes deportivas y presentación de empaques, complementada con testimonios de clientes.",
+      "Integración: Kommo CRM · Información de inventario y existencias."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Fitness y fisicoculturismo",
+    "technologies": [
+      "Next.js"
+    ],
+    "url": "https://germanlabs.com.mx",
+    "cover": {
+      "src": "proyectos/german-labs/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/german-labs/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/german-labs/escritorio.webp",
+      "width": 342,
+      "height": 2047
+    },
+    "mobile": {
+      "src": "proyectos/german-labs/movil.webp",
+      "width": 358,
+      "height": 6789
+    }
+  },
+  {
+    "id": "genli-pharma",
+    "order": 3,
+    "category": "web",
+    "title": "Genli Pharma",
+    "summary": "E-commerce de productos farmacéuticos y captación de distribuidores",
+    "description": [
+      "Desarrollé una plataforma de comercio electrónico para Genli Pharma, marca especializada en productos de somatropina —hormona de crecimiento— de la línea Gentropin. El proyecto conecta la presentación de productos, la compra y la atención al cliente, incorporando herramientas comerciales para compradores y distribuidores.",
+      "Calculadora para distribuidores: herramienta interactiva que permite seleccionar producto y volumen mensual para estimar inversión, ventas y margen.",
+      "Catálogo y carrito de compra: fichas con imágenes, precios, presentaciones y características principales, organizadas para facilitar la consulta y selección de productos.",
+      "Programa de distribución: página específica con condiciones comerciales, proceso de incorporación y contacto para interesados en comercializar la marca.",
+      "Atención integrada: chat del sitio y contacto por WhatsApp, con rutas diferenciadas para consultas generales, cotizaciones y solicitudes de distribución.",
+      "Promociones y paquetes: presentación de ofertas, descuentos y combinaciones de productos para compras individuales o por volumen.",
+      "Información para el comprador: preguntas frecuentes sobre pedidos, pagos y envíos, acompañadas de información corporativa y opiniones de clientes.",
+      "Diseño adaptable: interfaz en tonos claros, azul y turquesa, con una presentación visual alineada al sector farmacéutico y componentes ajustados a distintos tamaños de pantalla.",
+      "Canales de atención: WhatsApp · Chat del sitio."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Farmacéutico",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/genli-pharma/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/genli-pharma/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/genli-pharma/escritorio.webp",
+      "width": 1828,
+      "height": 8811
+    },
+    "mobile": {
+      "src": "proyectos/genli-pharma/movil.webp",
+      "width": 358,
+      "height": 4811
+    }
+  },
+  {
+    "id": "tenon",
+    "order": 4,
+    "category": "web",
+    "title": "Tenon",
+    "summary": "E-commerce de cerraduras inteligentes y asesoría de compra",
+    "description": [
+      "Desarrollé una tienda online para Tenon, marca de cerraduras inteligentes y accesorios de control de acceso para hogares, oficinas y alojamientos. Organicé la información técnica y comercial para facilitar la selección del modelo adecuado, la compra y la atención posterior.",
+      "Comparativa de modelos: tabla que reúne métodos de apertura, conectividad y aplicaciones para ayudar al usuario a identificar diferencias entre cerraduras.",
+      "Fichas de producto enriquecidas: galerías, características, compatibilidad con puertas, métodos de acceso, preguntas frecuentes y descarga de fichas técnicas.",
+      "Comercio electrónico con Shopify: catálogo de cerraduras y accesorios, selección de cantidades y carrito de compra dentro de una misma experiencia.",
+      "Navegación por necesidad: organización por series y espacios de instalación, como puerta principal, interiores, exteriores, oficinas y alojamientos.",
+      "Soporte posventa estructurado: formulario con modelo, número de serie, información de compra y tipo de solicitud para facilitar la atención de consultas y garantías.",
+      "Captación comercial por WhatsApp: accesos para recibir asesoría de producto y canalizar solicitudes de distribuidores, proyectos y compras por volumen.",
+      "Integración: WhatsApp.",
+      "Analítica: Microsoft Clarity."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Tecnología para el hogar",
+    "technologies": [
+      "Shopify",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "https://www.tenon.mx",
+    "cover": {
+      "src": "proyectos/tenon/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/tenon/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/tenon/escritorio.webp",
+      "width": 1828,
+      "height": 7036
+    },
+    "mobile": {
+      "src": "proyectos/tenon/movil.webp",
+      "width": 780,
+      "height": 9928
+    }
+  },
+  {
+    "id": "piso-by-devam",
+    "order": 5,
+    "category": "web",
+    "title": "Piso by Devam",
+    "summary": "Sitio inmobiliario, CRM y atención automatizada",
+    "description": [
+      "Desarrollé un sitio para Piso by Devam, desarrolladora inmobiliaria que comercializa casas y departamentos, conectando la presentación de sus proyectos con la captación y gestión de prospectos en Kommo CRM.",
+      "WhatsApp conectado con Kommo: integración de todos los enlaces de WhatsApp con el CRM para centralizar conversaciones, gestionar leads y organizar su clasificación mediante etiquetas.",
+      "Chatbot de atención y seguimiento: desarrollo de un chatbot dentro de Kommo para responder preguntas sobre casas, departamentos, características de los desarrollos y formas de compra, dando continuidad al contacto con los interesados.",
+      "Páginas específicas por desarrollo: presentación de tipologías, superficies, distribución, amenidades y precios de referencia para facilitar la consulta antes de contactar con ventas.",
+      "Captación de compradores: formularios con datos de contacto e información inicial del prospecto para apoyar la atención y valoración de su perfil comercial.",
+      "Catálogo de proyectos: organización de desarrollos por nombre, ubicación y estado comercial, con accesos a sus respectivas páginas de detalle.",
+      "Ubicación y entorno: incorporación de mapas y referencias de conectividad para contextualizar cada propiedad y complementar la información del inmueble.",
+      "Integraciones: Kommo CRM · WhatsApp · Google Maps.",
+      "Analítica: Google Tag Manager."
+    ],
+    "siteType": "Sitio inmobiliario",
+    "sector": "Inmobiliario",
+    "technologies": [
+      "WordPress",
+      "Elementor"
+    ],
+    "url": "https://pisobydevam.com",
+    "cover": {
+      "src": "proyectos/piso-by-devam/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/piso-by-devam/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/piso-by-devam/escritorio.webp",
+      "width": 538,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/piso-by-devam/movil.png",
+      "width": 1290,
+      "height": 27267
+    }
+  },
+  {
+    "id": "parfo-lab",
+    "order": 6,
+    "category": "web",
+    "title": "Parfo Lab",
+    "summary": "Captación de alumnos, CRM y automatización de atención",
+    "description": [
+      "Desarrollé un sitio para Parfo Lab, laboratorio especializado en formación en perfumería y experiencias olfativas para empresas, conectado con Kommo CRM para gestionar prospectos y automatizar su atención. El proyecto integra presentación de servicios, captación de interesados e inscripción al Diplomado en Perfumería.",
+      "WhatsApp conectado con Kommo: integración de todos los enlaces de WhatsApp con el CRM para centralizar conversaciones, gestionar leads y organizar su clasificación mediante etiquetas.",
+      "Chatbot de atención y seguimiento: desarrollo de un chatbot dentro de Kommo para responder preguntas sobre el diplomado y las experiencias corporativas, resolver dudas frecuentes y dar continuidad al contacto con los interesados.",
+      "Captación para el diplomado: landing con formulario y llamadas a la acción que permiten solicitar información y avanzar hacia una atención personalizada.",
+      "Inscripción mediante Stripe: enlaces de pago diferenciados para las modalidades de pago único y mensualidades.",
+      "Contenido académico organizado: pestañas para consultar temario, perfiles de ingreso y egreso, opciones de pago y contenido del kit, facilitando la exploración de una oferta extensa.",
+      "Confianza antes de inscribirse: perfiles de facilitadores, testimonios en texto y video, beneficios y preguntas frecuentes, dentro de una identidad visual alineada al carácter artesanal de la perfumería.",
+      "Analítica: Google Tag Manager · Microsoft Clarity."
+    ],
+    "siteType": "Sitio de servicios y formación",
+    "sector": "Perfumería",
+    "technologies": [
+      "WordPress",
+      "Elementor",
+      "Kommo CRM",
+      "WhatsApp",
+      "Stripe"
+    ],
+    "url": "https://parfolab.com",
+    "cover": {
+      "src": "proyectos/parfo-lab/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/parfo-lab/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/parfo-lab/escritorio.webp",
+      "width": 454,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/parfo-lab/movil.webp",
+      "width": 358,
+      "height": 11168
+    }
+  },
+  {
+    "id": "mesofrance",
+    "order": 7,
+    "category": "web",
+    "title": "Mesofrance",
+    "summary": "E-commerce de mesoterapia y nutricosmética profesional",
+    "description": [
+      "Desarrollé una tienda online para Mesofrance, marca de productos de mesoterapia, cápsulas y suplementos dirigidos al sector estético, clínicas y spas. El proyecto conecta la venta de productos con la consulta de autenticidad, la red de distribuidores y el acceso a formación especializada.",
+      "Consulta de autenticidad: módulo para ingresar el código de lote o número de serie del empaque y consultar la validación del producto.",
+      "Mapa interactivo de distribuidores: integración de ubicaciones y datos de contacto para facilitar la búsqueda de puntos de venta y conectar al visitante con la red comercial.",
+      "Catálogo y carrito de compra: fichas con imágenes, presentaciones, precios y selección de cantidades, organizadas por categorías para facilitar la exploración.",
+      "Venta individual y mayoreo: secciones diferenciadas para promociones, paquetes y condiciones de compra por volumen.",
+      "Conexión con formación: acceso al portal de cursos de Mesofrance, incorporando la capacitación como parte de la propuesta comercial.",
+      "Atención al cliente: chat del sitio, contacto por WhatsApp y preguntas frecuentes para resolver dudas sobre compras, distribución y productos.",
+      "Diseño personalizado: interfaz en azul, blanco y tonos oscuros, con tarjetas de producto enriquecidas y bloques que destacan catálogo, promociones y servicios.",
+      "Mapas: Leaflet.",
+      "Canales de atención: WhatsApp · Chat del sitio."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Medicina estética",
+    "technologies": [
+      "Astro",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "url": "https://mesofrance.com",
+    "cover": {
+      "src": "proyectos/mesofrance/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/mesofrance/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/mesofrance/escritorio.webp",
+      "width": 1828,
+      "height": 10209
+    },
+    "mobile": {
+      "src": "proyectos/mesofrance/movil.webp",
+      "width": 358,
+      "height": 9618
+    }
+  },
+  {
+    "id": "general-paint",
+    "order": 8,
+    "category": "web",
+    "title": "General Paint",
+    "summary": "Catálogo interactivo y captación comercial",
+    "description": [
+      "Desarrollé un sitio catálogo que combina información técnica, herramientas interactivas y canales de contacto. La experiencia ayuda al usuario a identificar el producto adecuado, explorar colores y solicitar asesoría para su proyecto.",
+      "Quiz dinámico de recomendación: guía al usuario mediante preguntas sobre la superficie y sus necesidades para orientarlo hacia las soluciones del catálogo.",
+      "Visualizador de ambientes con IA: integré Wizart para probar los colores de la marca en ambientes prediseñados o fotografías del propio espacio.",
+      "Tarjetas de producto personalizadas: reúnen imagen, descripción técnica, características principales y presentaciones, facilitando la comparación antes de consultar la ficha completa.",
+      "Catálogo de colores: tonos organizados por familias cromáticas, con códigos que permiten identificar y comunicar el color elegido.",
+      "Calculadoras de pintura: estiman necesidades de material y costos según la superficie, aportando una referencia para planificar el proyecto.",
+      "Contacto desde cada producto: panel lateral con formulario y acceso a WhatsApp para acercar la consulta del catálogo al equipo comercial.",
+      "Red de distribuidores: mapa interactivo para localizar puntos de venta y una landing con formulario para captar nuevos distribuidores.",
+      "Sostenibilidad: sección multipágina que organiza y presenta las iniciativas y proyectos impulsados por General Paint."
+    ],
+    "siteType": "Catálogo de productos",
+    "sector": "Pinturas y recubrimientos",
+    "technologies": [
+      "WordPress",
+      "WooCommerce",
+      "Elementor",
+      "PHP",
+      "JavaScript",
+      "HTML",
+      "API Wizart"
+    ],
+    "url": "https://general-paint.com.mx",
+    "cover": {
+      "src": "proyectos/general-paint/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/general-paint/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/general-paint/escritorio.webp",
+      "width": 645,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/general-paint/movil.webp",
+      "width": 358,
+      "height": 7386
+    }
+  },
+  {
+    "id": "devox",
+    "order": 9,
+    "category": "web",
+    "title": "Devox",
+    "summary": "Catálogo industrial y automatización comercial",
+    "description": [
+      "Desarrollé un sitio catálogo para recubrimientos industriales que conecta la consulta de productos con la entrega de documentación técnica y las solicitudes de cotización. La experiencia combina una interfaz acorde al sector con herramientas para facilitar la selección y el contacto comercial.",
+      "Entrega automatizada de fichas técnicas: integré formularios en paneles laterales con Google Apps Script para identificar el producto solicitado y enviar su ficha técnica por correo, automatizando una tarea repetitiva de atención.",
+      "Captación de cotizaciones: implementé un segundo formulario lateral en cada ficha de producto para registrar interesados y facilitar el seguimiento de oportunidades comerciales.",
+      "Catálogo organizado por criterios técnicos: estructuré la navegación por resina, superficie, industria, especificaciones y sistemas, permitiendo explorar soluciones según las necesidades de aplicación.",
+      "Fichas de producto especializadas: organicé descripciones, características y usos recomendados para facilitar la evaluación técnica antes de solicitar información.",
+      "Galería de colores RAL: presentación de tonalidades por familias cromáticas y códigos para identificar y comunicar el color solicitado.",
+      "Diseño e interfaz industrial: desarrollé una presentación visual alineada con el sector, dando prioridad al catálogo, la información técnica y los canales de contacto."
+    ],
+    "siteType": "Catálogo de productos",
+    "sector": "Recubrimientos industriales",
+    "technologies": [
+      "WordPress",
+      "Elementor",
+      "Google Apps Script",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "url": "https://devox.com.mx",
+    "cover": {
+      "src": "proyectos/devox/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/devox/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/devox/escritorio.webp",
+      "width": 592,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/devox/movil.webp",
+      "width": 358,
+      "height": 7878
+    }
+  },
+  {
+    "id": "mesofrance-cursos",
+    "order": 10,
+    "category": "web",
+    "title": "Mesofrance Cursos",
+    "summary": "Plataforma de formación con evaluaciones y certificados verificables",
+    "description": [
+      "Desarrollé una plataforma para la comercialización y gestión de cursos online de mesoterapia, medicina estética y aparatología. El proyecto conecta la inscripción con el aprendizaje, el seguimiento del avance y la obtención de certificados de finalización.",
+      "Certificados digitales verificables: generación de documentos personalizados en PDF, con código único y una página pública para consultar el nombre del alumno, el curso y la fecha de emisión.",
+      "Evaluaciones y requisitos de finalización: cuestionarios y condiciones de aprobación vinculados a la conclusión de las lecciones y la emisión del certificado.",
+      "Experiencia del alumno: contenidos organizados en módulos y lecciones, con videos, materiales descargables y guardado del progreso para continuar el aprendizaje.",
+      "Catálogo con búsqueda y filtros: organización por especialidad y nivel —principiante, intermedio y avanzado— para facilitar la selección del curso.",
+      "Fichas orientadas a la inscripción: presentación de temario, duración, requisitos, instructor, precio y características del acceso antes de comprar.",
+      "Comercialización de cursos: integración de acciones de compra, carrito y acceso mediante cuenta de usuario.",
+      "Conexión con la marca: enlaces a la tienda oficial de Mesofrance y atención por WhatsApp para acompañar las consultas de los interesados."
+    ],
+    "siteType": "Plataforma de cursos",
+    "sector": "Medicina estética",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/mesofrance-cursos/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/mesofrance-cursos/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/mesofrance-cursos/escritorio.webp",
+      "width": 1348,
+      "height": 10406
+    },
+    "mobile": {
+      "src": "proyectos/mesofrance-cursos/movil.webp",
+      "width": 780,
+      "height": 15290
+    }
+  },
+  {
+    "id": "wooderful-life",
+    "order": 11,
+    "category": "web",
+    "title": "Wooderful Life México",
+    "summary": "E-commerce de cajas musicales artesanales",
+    "description": [
+      "Desarrollé con Wix Studio una tienda online para Wooderful Life México, marca de cajas musicales artesanales de madera, con diseños infantiles, piezas de colección y modelos para regalo. Organicé la experiencia para destacar los detalles de cada pieza y facilitar su selección y compra.",
+      "Catálogo administrable con Wix Stores: configuración de productos, precios, promociones y estados de disponibilidad, conectados con el carrito de compra.",
+      "Vista rápida de productos: consulta de información desde el catálogo para explorar distintas piezas sin interrumpir el recorrido de compra.",
+      "Fichas de producto detalladas: galerías de imágenes, dimensiones, melodía y características del mecanismo para comunicar las particularidades de cada caja musical.",
+      "Colecciones por temporada: organización de modelos para toda ocasión y Navidad, acompañada de banners que dirigen hacia las distintas líneas.",
+      "Atención antes y después de comprar: acceso a WhatsApp y preguntas frecuentes sobre pagos, envíos, facturación y garantías.",
+      "Presentación del valor artesanal: secciones sobre materiales, elaboración y mecanismos musicales, con una identidad visual en verde, beige y amarillo que acompaña la estética de los productos.",
+      "Integración: WhatsApp."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Productos artesanales",
+    "technologies": [
+      "Wix Studio",
+      "Wix Stores"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/wooderful-life/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/wooderful-life/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/wooderful-life/escritorio.webp",
+      "width": 703,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/wooderful-life/movil.webp",
+      "width": 780,
+      "height": 8813
+    }
+  },
+  {
+    "id": "dna-cursos",
+    "order": 12,
+    "category": "web",
+    "title": "DNA Cursos",
+    "summary": "Plataforma de formación y migración desde Kajabi",
+    "description": [
+      "Me encargué de la migración del sitio de cursos de Grupo DNA desde Kajabi a WordPress, implementando Tutor LMS como sistema de gestión del aprendizaje. Organicé la oferta educativa para conectar la consulta de contenidos con la inscripción y la compra de cursos.",
+      "Migración desde Kajabi: traslado y reorganización del contenido formativo en la nueva plataforma, adaptando su estructura y presentación al entorno de WordPress.",
+      "Implementación de Tutor LMS: configuración del sistema para organizar cursos, lecciones y categorías, facilitando la administración de la oferta educativa.",
+      "Comercialización con WooCommerce: integración del catálogo de cursos de pago con el carrito y las acciones de compra.",
+      "Registro y acceso de alumnos: incorporación de registro, inicio de sesión y recuperación de contraseña para acceder a la plataforma.",
+      "Catálogo y fichas de curso: organización por especialidades como fitness y mesoterapia, con información sobre contenidos, duración, autor y precio.",
+      "Orientación para usuarios: sección dedicada al uso de la plataforma para acompañar a los alumnos en sus primeros pasos.",
+      "Identidad visual del grupo: diseño en verde, blanco y negro, con imágenes deportivas y una presentación consistente de las áreas educativas.",
+      "Migración: Kajabi → WordPress."
+    ],
+    "siteType": "Plataforma de cursos",
+    "sector": "Formación profesional",
+    "technologies": [
+      "WordPress",
+      "Tutor LMS",
+      "WooCommerce"
+    ],
+    "url": "https://dna-cursos.com/cursos/",
+    "cover": {
+      "src": "proyectos/dna-cursos/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/dna-cursos/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/dna-cursos/escritorio.webp",
+      "width": 912,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/dna-cursos/movil.webp",
+      "width": 358,
+      "height": 6179
+    }
+  },
+  {
+    "id": "keeg",
+    "order": 13,
+    "category": "web",
+    "title": "Keeg",
+    "summary": "Captación, calificación y seguimiento automatizado",
+    "description": [
+      "Desarrollé para Keeg, agencia de marketing y desarrollo comercial, una landing orientada a captar empresas interesadas en detectar pérdidas de prospectos dentro de su proceso de ventas. La web se implementó en el constructor de GoHighLevel, con una landing elaborada mediante HTML y CSS, funciones de JavaScript y shortcodes incrustados.",
+      "Automatizaciones con rutas condicionales: configuración de recorridos de seguimiento según la respuesta del prospecto, incluyendo una secuencia personalizada para quienes no contestan.",
+      "Calificación mediante quiz: evaluación del lead a partir de sus respuestas para identificar su perfil y apoyar la priorización comercial.",
+      "Seguimiento por correo y WhatsApp: activación de mensajes después del registro para mantener el contacto y acompañar al prospecto hacia el siguiente paso del funnel.",
+      "Captación conectada con GoHighLevel: integración del formulario con el CRM y los flujos automatizados para dar continuidad al registro dentro del proceso comercial.",
+      "Estructura orientada a conversión: presentación del diagnóstico, problemas que aborda, casos de referencia, preguntas frecuentes y llamadas a la acción distribuidas durante el recorrido.",
+      "Implementación: Constructor de GoHighLevel · Código personalizado · Shortcodes incrustados.",
+      "Automatización: Workflows condicionales · Email · WhatsApp · Calificación de leads."
+    ],
+    "siteType": "Landing de captación",
+    "sector": "Marketing y ventas",
+    "technologies": [
+      "GoHighLevel",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "https://keeg.mx",
+    "cover": {
+      "src": "proyectos/keeg/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/keeg/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/keeg/escritorio.webp",
+      "width": 1828,
+      "height": 6833
+    },
+    "mobile": {
+      "src": "proyectos/keeg/movil.webp",
+      "width": 358,
+      "height": 7542
+    }
+  },
+  {
+    "id": "wipafy",
+    "order": 14,
+    "category": "web",
+    "title": "Wipafy",
+    "summary": "Sitio de marketing musical y captación de clientes",
+    "description": [
+      "Desarrollé con WordPress un sitio comercial para Wipafy, agencia de publicidad, marketing y desarrollo digital para artistas, grupos musicales, disqueras y promotores de eventos. Organicé su oferta para conectar las necesidades de cada perfil con la solicitud de una demo comercial.",
+      "Captación segmentada por perfil: formulario con selección del tipo de interesado para aportar contexto al equipo comercial desde el primer contacto.",
+      "Recorridos por audiencia: accesos diferenciados para promotores de eventos y artistas o disqueras, destacando las necesidades de cada segmento.",
+      "Presentación de servicios: bloques dedicados a publicidad digital, organización de activos comerciales, tiendas de merchandising y automatizaciones, facilitando la comprensión de la oferta de la agencia.",
+      "Solicitud de demos: llamadas a la acción distribuidas durante la página y un formulario con nombre, correo, perfil y mensaje, acompañado de reCAPTCHA.",
+      "Casos y testimonios: secciones para presentar campañas, proyectos y experiencias de clientes como apoyo a la propuesta comercial.",
+      "Preguntas frecuentes: contenido desplegable para resolver dudas antes del contacto.",
+      "Identidad visual musical: imágenes de conciertos y artistas, fondos oscuros y acentos turquesa que conectan la marca con su audiencia.",
+      "Captación: Formulario segmentado · reCAPTCHA."
+    ],
+    "siteType": "Sitio de servicios",
+    "sector": "Industria musical",
+    "technologies": [
+      "WordPress"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/wipafy/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/wipafy/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/wipafy/escritorio.webp",
+      "width": 635,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/wipafy/movil.webp",
+      "width": 780,
+      "height": 11420
+    }
+  },
+  {
+    "id": "4-limits",
+    "order": 15,
+    "category": "web",
+    "title": "4 Limits",
+    "summary": "E-commerce para una marca del sector fitness",
+    "description": [
+      "Desarrollé una tienda en línea orientada al público del entrenamiento de fuerza, combinando una identidad visual deportiva con herramientas para explorar productos, consultar promociones y contactar con la marca.",
+      "Catálogo y experiencia de compra: organización por categorías, buscador, fichas de producto, vista rápida y carrito para facilitar la exploración y selección de artículos.",
+      "Red de distribuidores: integración de un mapa interactivo y un formulario para conectar con puntos de venta y recibir solicitudes de nuevos distribuidores.",
+      "Atención mediante WhatsApp: accesos de contacto desde la tienda para resolver dudas sobre productos y dar continuidad a las consultas comerciales.",
+      "Promociones y productos destacados: banners, paquetes y secciones de artículos destacados para dar visibilidad a las campañas dentro del recorrido de compra.",
+      "Información de autenticidad: sección con indicaciones para revisar códigos QR y elementos de identificación del empaque.",
+      "Blog y captación de suscriptores: espacio de contenidos sobre entrenamiento y fitness, acompañado de un formulario de suscripción al boletín.",
+      "Diseño visual deportivo: composición con imágenes protagonistas, contrastes y accesos por categoría, alineada con la identidad de la marca.",
+      "Integraciones: WhatsApp · MapHub."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Fitness",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "url": "https://4-limits.com",
+    "cover": {
+      "src": "proyectos/4-limits/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/4-limits/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/4-limits/escritorio.webp",
+      "width": 1093,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/4-limits/movil.webp",
+      "width": 358,
+      "height": 4244
+    }
+  },
+  {
+    "id": "biopharma",
+    "order": 16,
+    "category": "web",
+    "title": "Biopharma",
+    "summary": "E-commerce, implementación de CRM y capacitación comercial",
+    "description": [
+      "Desarrollé una tienda en línea con Astro y Tailwind CSS e implementé GoHighLevel para apoyar la gestión comercial. El proyecto abarcó la creación y configuración de la cuenta, la organización de prospectos y la capacitación del equipo de ventas.",
+      "Implementación de GoHighLevel: creé y configuré la cuenta del CRM para centralizar contactos y organizar su clasificación por perfil y categoría, facilitando la gestión de las consultas comerciales.",
+      "Capacitación al equipo de ventas: expliqué cómo utilizar GoHighLevel para evaluar y calificar prospectos, asignarlos a la categoría correspondiente y dar seguimiento a cada contacto.",
+      "Atención por WhatsApp: integración de accesos desde banners y llamadas a la acción para consultar promociones y contactar directamente con un ejecutivo.",
+      "Catálogo y productos destacados: fichas, bloques visuales y accesos para añadir artículos al carrito, facilitando la exploración y selección de productos.",
+      "Atención segmentada: canales diferenciados para consultas generales, solicitudes de distribución y contacto por correo.",
+      "Preguntas frecuentes: información sobre asesoría, seguimiento de pedidos, métodos de pago e identificación de productos originales.",
+      "Blog y suscripción: espacio editorial sobre entrenamiento y fitness, acompañado de un formulario para captar suscriptores.",
+      "Identidad visual: interfaz en blanco, turquesa y azul marino, alineada con la marca y enfocada en presentar claramente el catálogo.",
+      "Integraciones: GoHighLevel CRM · WhatsApp."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Fitness",
+    "technologies": [
+      "Astro",
+      "Tailwind CSS"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/biopharma/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/biopharma/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/biopharma/escritorio.webp",
+      "width": 624,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/biopharma/movil.webp",
+      "width": 780,
+      "height": 8340
+    }
+  },
+  {
+    "id": "conducto-asesores",
+    "order": 17,
+    "category": "web",
+    "title": "Conducto Asesores",
+    "summary": "Cotizador corporativo, CRM y automatización comercial",
+    "description": [
+      "Desarrollé un sitio web para una asesoría de seguros y un cotizador corporativo, conectando la captación de interesados con la gestión comercial. Integré HubSpot CRM y creé automatizaciones con n8n y la API de Meta para dar seguimiento a consultas, citas y contrataciones.",
+      "Integración con HubSpot: centralización de registros e información de los interesados para facilitar el seguimiento de consultas y oportunidades comerciales.",
+      "Cotizador corporativo en JavaScript: herramienta dirigida a los colaboradores de Transportes Castores, publicada en un sitio complementario con dominio independiente.",
+      "Base de datos de colaboradores: creé una base de datos con la información de los empleados como soporte para calcular sus cotizaciones de forma individualizada.",
+      "Automatizaciones con n8n y la API de Meta: implementación de flujos para dar continuidad a las consultas y enviar mensajes y recordatorios durante el proceso comercial.",
+      "Agendamiento automatizado: integración de calendarios para reservar asesorías y asignar reuniones, facilitando la coordinación entre usuarios y asesores.",
+      "Solicitud de datos para registros: comunicaciones automáticas para recopilar la información necesaria y avanzar en la atención de cada solicitud.",
+      "Seguimiento posterior a la contratación: mensajes con información sobre los seguros adquiridos y sus características, manteniendo la comunicación con el cliente.",
+      "Catálogo de seguros segmentado: organización de soluciones personales y empresariales para orientar al visitante según sus necesidades.",
+      "Contenido y confianza de marca: artículos, reseñas y presentación de la empresa para complementar la información comercial.",
+      "Datos: base de datos de colaboradores para el cálculo de cotizaciones."
+    ],
+    "siteType": "Sitio de servicios y cotizador",
+    "sector": "Seguros",
+    "technologies": [
+      "JavaScript",
+      "n8n",
+      "API de Meta",
+      "HubSpot CRM",
+      "WhatsApp"
+    ],
+    "url": "https://conductoasesores.com",
+    "cover": {
+      "src": "proyectos/conducto-asesores/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/conducto-asesores/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/conducto-asesores/escritorio.webp",
+      "width": 469,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/conducto-asesores/movil.webp",
+      "width": 780,
+      "height": 9574
+    }
+  },
+  {
+    "id": "torre-neen",
+    "order": 18,
+    "category": "web",
+    "title": "Torre Neen",
+    "summary": "Sitio inmobiliario con recorridos virtuales e integración con Odoo",
+    "description": [
+      "Desarrollé un sitio comercial para Torre Neen, edificio residencial en León, Guanajuato, enfocado en la venta de departamentos. El proyecto integra exploración virtual, reserva de visitas y conexión con Odoo CRM y ERP para apoyar la operación comercial.",
+      "Seguimiento de prospectos en Odoo: conexión de los registros del sitio con el CRM para centralizar interesados y dar continuidad a su proceso de compra.",
+      "Disponibilidad y control de pagos: integración con Odoo ERP para gestionar los departamentos disponibles y llevar el control de pagos asociados a las operaciones inmobiliarias.",
+      "Recorridos virtuales de 360°: incorporación de vistas interactivas para explorar los interiores antes de una visita presencial.",
+      "Reserva de citas online: calendario con Booked para consultar fechas y solicitar visitas al showroom desde el sitio.",
+      "Páginas por modelo: presentación de superficies, distribución, especificaciones, imágenes y vistas cenitales para facilitar la comparación de departamentos.",
+      "Galería de amenidades: presentación visual del roof garden, área de asador, pet park y business center.",
+      "Contacto por WhatsApp: llamadas a la acción y acceso flotante para solicitar información al equipo comercial.",
+      "Integraciones: Odoo CRM y ERP · Panoraven · WhatsApp.",
+      "Analítica: Google Analytics 4 · Google Tag Manager."
+    ],
+    "siteType": "Sitio inmobiliario",
+    "sector": "Inmobiliario",
+    "technologies": [
+      "WordPress",
+      "Elementor",
+      "Booked"
+    ],
+    "url": "https://torreneen.com",
+    "cover": {
+      "src": "proyectos/torre-neen/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/torre-neen/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/torre-neen/escritorio.webp",
+      "width": 821,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/torre-neen/movil.webp",
+      "width": 358,
+      "height": 3306
+    }
+  },
+  {
+    "id": "kadai",
+    "order": 19,
+    "category": "web",
+    "title": "Kadai",
+    "summary": "E-commerce de cuidado corporal y captación de mayoristas",
+    "description": [
+      "Desarrollé una tienda online con WordPress y WooCommerce para Kadai, marca de cuidado corporal y bienestar, con cremas de uso tópico como Active y Tonific, y el producto bebible H-Detox. El proyecto conecta la presentación del catálogo, la compra individual y la captación de distribuidores.",
+      "Catálogo administrable: configuración de productos en WooCommerce para gestionar imágenes, descripciones y precios desde el panel de WordPress.",
+      "Captación de mayoristas: sección con formulario de nombre, correo y teléfono para registrar interesados en distribuir los productos y canalizarlos hacia la atención comercial.",
+      "Presentación orientada a la compra: tarjetas con fotografía, nombre, descripción breve, tipo de uso, precio y botón de compra.",
+      "Promoción de lanzamientos: banner principal con protagonismo del producto y llamada directa a la compra.",
+      "Preguntas frecuentes por temas: contenido organizado en pestañas para resolver dudas sobre compras, condiciones de mayoreo y características de los productos.",
+      "Testimonios y navegación comercial: integración de referencias de clientes y accesos a productos, distribuidores, búsqueda, cuenta y carrito.",
+      "Identidad visual: composición en azul, blanco y magenta, con jerarquía de contenidos y botones destacados para facilitar la exploración del sitio."
+    ],
+    "siteType": "Tienda en línea",
+    "sector": "Cuidado corporal y bienestar",
+    "technologies": [
+      "WordPress",
+      "WooCommerce",
+      "HTML",
+      "CSS"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/kadai/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/kadai/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/kadai/escritorio.webp",
+      "width": 958,
+      "height": 2560
+    },
+    "mobile": {
+      "src": "proyectos/kadai/movil.webp",
+      "width": 780,
+      "height": 7002
+    }
+  },
+  {
+    "id": "grupo-dna",
+    "order": 20,
+    "category": "web",
+    "title": "Grupo DNA",
+    "summary": "Presentación corporativa y captación de distribuidores",
+    "description": [
+      "Desarrollé una página informativa en WordPress para presentar la oferta de Grupo DNA, dedicado al desarrollo, fabricación y envasado de productos de nutrición deportiva, cosmética y bienestar. Organicé el contenido para conectar la exploración de sus líneas de negocio con las oportunidades de distribución y el contacto comercial.",
+      "Captación de distribuidores: estructura con llamadas a la acción y formulario para registrar interesados, conocer sus necesidades y facilitar el seguimiento comercial.",
+      "Portafolio organizado por categorías: presentación de líneas cosméticas, suplementos deportivos y otras familias de productos, facilitando la identificación de opciones para comercializar.",
+      "Propuesta comercial para distribuidores: secciones que explican beneficios, acompañamiento, capacitación y materiales de apoyo disponibles para desarrollar su negocio.",
+      "Proceso de compra explicado: recorrido visual por selección de productos, solicitud de cotización, pago y validación, ayudando al usuario a comprender los siguientes pasos.",
+      "Presentación del equipo de asesores: espacio dedicado a los contactos comerciales para acercar la atención y orientar las consultas de potenciales distribuidores.",
+      "Navegación entre áreas del grupo: accesos a laboratorio, distribución y cursos para conectar las distintas actividades de la organización.",
+      "Identidad visual: diseño con predominio de blanco y verde, imágenes de producto y bloques de contenido que dan claridad a una oferta diversa."
+    ],
+    "siteType": "Sitio informativo · Distribución B2B · Captación de prospectos",
+    "sector": "Nutrición deportiva y cosmética",
+    "technologies": [
+      "WordPress",
+      "Google Search Console",
+      "Google Analytics",
+      "Microsoft Clarity",
+      "Semrush"
+    ],
+    "url": null,
+    "cover": {
+      "src": "proyectos/grupo-dna/portada-960.webp",
+      "width": 960,
+      "height": 768,
+      "smallSrc": "proyectos/grupo-dna/portada-480.webp",
+      "smallWidth": 480
+    },
+    "desktop": {
+      "src": "proyectos/grupo-dna/escritorio.webp",
+      "width": 455,
+      "height": 2048,
+      "alt": "Captura de escritorio de la página de distribuidores de Grupo DNA"
+    },
+    "mobile": {
+      "src": "proyectos/grupo-dna/movil.webp",
+      "width": 112,
+      "height": 2048,
+      "alt": "Captura móvil de la página de distribuidores de Grupo DNA"
+    }
+  }
+]

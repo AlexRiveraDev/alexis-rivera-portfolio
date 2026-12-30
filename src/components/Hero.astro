@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import RobotCompanion from './RobotCompanion.astro';
+import type { Locale } from '../data/locales';
+import { ui } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { hero, cv, viewProjects, location } = ui[locale];
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+  <div class="hero__main container">
+    <div class="hero__content">
+      <p class="eyebrow reveal reveal--1">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="hero__title reveal reveal--2">
+        Web &amp; <em>Growth</em><br />Developer.
+      </h1>
+      <p class="hero__specialties reveal reveal--3">{hero.specialties}</p>
+      <p class="hero__description reveal reveal--4">{hero.description}</p>
+      <div class="hero__actions reveal reveal--5">
+        <a class="button button--primary" href="#proyectos">{viewProjects} <span class="button__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5 4h7v7" /></svg></span></a>
+        {cv.href ? (
+          <a
+            class="button button--secondary"
+            href={cv.href}
+            target="_blank"
+            rel="noopener"
+            aria-label={cv.accessible}
+          >{cv.label} <span aria-hidden="true">↓</span></a>
+        ) : (
+          <span class="button button--secondary is-disabled" aria-disabled="true" title={cv.pending}>{cv.label} <span aria-hidden="true">↓</span></span>
+        )}
+      </div>
+      <p class="hero__location reveal reveal--6"><Icon name="location" size={24} /> {location}</p>
+    </div>
+    <div class="hero__robot reveal reveal--robot">
+      <RobotCompanion {locale} />
+    </div>
+  </div>
+
+  <div class="specialty-strip container" aria-label={hero.stripLabel}>
+    {hero.strip.map((item, index) => (
+      <>
+        <span>{item}</span>
+        {index < hero.strip.length - 1 && <i aria-hidden="true">/</i>}
+      </>
+    ))}
+  </div>
+</section>

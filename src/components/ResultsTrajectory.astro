@@ -1,0 +1,46 @@
+---
+interface Props {
+  caption: string;
+  years: string[];
+}
+
+const { caption, years } = Astro.props;
+const chartWidth = 480;
+const milestones = [
+  { x: 84, y: 129, delay: 200 },
+  { x: 186, y: 101, delay: 430 },
+  { x: 288, y: 68, delay: 655 },
+  { x: 391, y: 33, delay: 900 },
+];
+const steps = 'M3 135 Q9 129 24 129 H96 Q106 129 106 119 V111 Q106 101 117 101 H196 Q206 101 206 91 V78 Q206 68 218 68 H298 Q308 68 308 57 V44 Q308 33 321 33 H391';
+---
+
+<figure class="results-trajectory" data-results-trajectory role="img"
+  aria-labelledby="results-trajectory-caption" aria-describedby="results-trajectory-years">
+  <figcaption id="results-trajectory-caption">{caption}</figcaption>
+  <svg viewBox={`0 0 ${chartWidth} 166`} aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="results-trajectory-fill" x2="0" y2="1">
+        <stop stop-color="#a1ccff" stop-opacity=".55" />
+        <stop offset="1" stop-color="#84b6ff" stop-opacity=".30" />
+      </linearGradient>
+    </defs>
+    <path class="results-trajectory-grid" d="M3 8H478 M3 39H478 M3 70H478 M3 101H478 M3 132H478" />
+    <path class="results-trajectory-area" d={`${steps} H478 V163 H3 Z`} fill="url(#results-trajectory-fill)" />
+    <path class="results-trajectory-axis" d="M3 5V163H478" />
+    <path class="results-trajectory-step" d={steps} pathLength="100" />
+    <path class="results-trajectory-tail" d="M391 33 Q436 13 478 9" />
+    {milestones.map(({ x, y, delay }) => (
+      <g class="results-milestone results-trajectory-reveal" transform={`translate(${x} ${y})`}
+        style={`--milestone-delay:${delay}ms`}>
+        <circle class="results-milestone-hit" r="15" />
+        <circle class="results-milestone-marker" r="6" />
+      </g>
+    ))}
+  </svg>
+  <ol class="results-years" id="results-trajectory-years">
+    {milestones.map(({ x, delay }, index) => (
+      <li class="results-trajectory-reveal" style={`--year-position:${x / chartWidth * 100}%;--milestone-delay:${delay}ms`}>{years[index]}</li>
+    ))}
+  </ol>
+</figure>

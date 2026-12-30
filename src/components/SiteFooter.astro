@@ -1,0 +1,262 @@
+---
+import { siteConfig, telephoneUrl, websiteDomain } from '../data/site';
+import type { Locale } from '../data/locales';
+import { navigationFor, ui } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { footer, navigation, location } = ui[locale];
+const footerDestinations = ['#proyectos', '#stack', '#experiencia', '#contacto'];
+const links = navigationFor(locale).filter(({ href }) => footerDestinations.includes(href));
+const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.email)}`;
+---
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <p class="footer-brand-name">
+          <span class="brand__mark" aria-hidden="true">AR</span>
+          {siteConfig.name}
+        </p>
+        <p class="footer-brand-description">{footer.description}</p>
+      </div>
+
+      <nav aria-labelledby="footer-explore-title">
+        <h2 class="footer-label" id="footer-explore-title">{footer.explore}</h2>
+        <ul class="footer-links" role="list">
+          {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+
+      <section class="footer-contact" id="contacto" aria-labelledby="footer-contact-title">
+        <h2 class="footer-label" id="footer-contact-title">{navigation.contacto}</h2>
+        <address class="footer-address" aria-labelledby="footer-contact-title">
+          <ul class="footer-links" role="list">
+            <li><a href={gmailUrl} target="_blank" rel="noopener">{siteConfig.email}</a></li>
+            <li><a href={telephoneUrl}>+52 {siteConfig.phoneLabel}</a></li>
+            <li>{location}</li>
+          </ul>
+        </address>
+      </section>
+    </div>
+
+    <svg class="footer-word" data-footer-word viewBox="0 0 1200 240" width="1200" height="240"
+      role="img" aria-label="ALEXIS" focusable="false">
+      <defs>
+        <pattern id="footer-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+          <circle cx="5" cy="5" r="1" fill="#34578d" opacity=".48" />
+        </pattern>
+        <pattern id="footer-word-dots" width="10" height="10" patternUnits="userSpaceOnUse">
+          <circle class="footer-word-dot" cx="5" cy="5" r="2.65" fill="white" />
+        </pattern>
+        <mask id="footer-word-mask" x="0" y="0" width="1200" height="240" maskUnits="userSpaceOnUse" mask-type="alpha">
+          <g fill="url(#footer-word-dots)">
+            <path fill-rule="evenodd" d="M16 218 112 24h62l96 194h-58l-19-41H93l-20 41zm96-81h62l-31-69z" />
+            <path d="M285 24h56v150h106v44H285z" />
+            <path d="M466 24h170v39H520v37h106v36H520v35h125v47H466z" />
+            <path d="M660 24h62l44 62 48-62h60l-74 92 80 102h-65l-51-68-50 68h-63l81-101z" />
+            <path d="M900 24h54v194h-54z" />
+            <path d="M1174 76h-54c-5-13-21-16-44-16-26 0-40 6-40 18 0 12 16 16 48 20 66 8 100 22 100 59 0 41-35 62-103 62-65 0-95-20-100-52h56c7 15 20 19 48 19 30 0 44-7 44-22 0-13-19-15-53-20-64-9-94-25-94-61 0-38 30-60 96-60 60 0 93 18 96 53z" />
+          </g>
+        </mask>
+        <linearGradient id="footer-wave-color" gradientUnits="userSpaceOnUse" x1="90" y1="220" x2="1110" y2="20">
+          <stop offset=".15" stop-color="#2457F5" />
+          <stop offset=".25" stop-color="#4076FC" />
+          <stop offset=".36" stop-color="#9BC3FF" />
+          <stop offset=".45" stop-color="#F4F8FF" />
+          <stop offset=".55" stop-color="#F4F8FF" />
+          <stop offset=".64" stop-color="#9BC3FF" />
+          <stop offset=".75" stop-color="#4076FC" />
+          <stop offset=".85" stop-color="#2457F5" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="240" fill="url(#footer-grid)" />
+      <g mask="url(#footer-word-mask)">
+        <!-- The padded blue ends cover the same dots at both ends of the sweep. -->
+        <rect class="footer-word-color" x="-1200" width="3600" height="240" fill="url(#footer-wave-color)" />
+      </g>
+    </svg>
+
+    <div class="footer-bottom">
+      <p>© 2026 {siteConfig.name}</p>
+      <a href={siteConfig.websiteUrl}>{websiteDomain}</a>
+      <a class="footer-back-top" href="#top">{footer.top} <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const word = document.querySelector('[data-footer-word]');
+
+  if (word && 'IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      word.toggleAttribute('data-visible', entry.isIntersecting);
+    });
+    visibility.observe(word);
+  }
+</script>
+
+<style>
+  .site-footer {
+    padding-block: clamp(2.4rem, 4vw, 4rem) clamp(1.55rem, 3vw, 2.7rem);
+    border-top: 1px solid #7f9fd040;
+    background: var(--color-navy);
+    color: #f4f8ff;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, .95fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.6rem, 3.5vw, 3.25rem);
+  }
+
+  .footer-brand-name {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin: 0;
+    font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+    font-weight: 760;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+  }
+
+  .footer-brand-name .brand__mark {
+    font-size: clamp(2.15rem, 3.5vw, 3.25rem);
+  }
+
+  .footer-brand-description {
+    margin: .65rem 0 0;
+    font-size: clamp(1rem, 1.45vw, 1.28rem);
+  }
+
+  .footer-label {
+    margin: 0 0 .65rem;
+    color: #c3d1eb;
+    font-size: .83rem;
+    font-weight: 700;
+    letter-spacing: .19em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .footer-address {
+    font-style: normal;
+  }
+
+  .footer-contact {
+    scroll-margin-top: var(--header-height);
+  }
+
+  .footer-links {
+    display: grid;
+    gap: .15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1rem, 1.32vw, 1.22rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    padding-block: .13rem;
+  }
+
+  .site-footer a:is(:hover, :focus-visible) {
+    color: #b7d0ff;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+
+  .site-footer a:focus-visible {
+    outline-color: #9abaff;
+  }
+
+  .footer-word {
+    width: 100%;
+    height: auto;
+    margin-block: clamp(1.7rem, 3vw, 3rem);
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-word-color {
+      animation: footer-wave 14s linear -3.5s infinite paused;
+    }
+
+    .footer-word[data-visible] .footer-word-color {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes footer-wave {
+    0%, 98%, 100% { transform: translateX(-1000px); }
+    96% {
+      transform: translateX(1000px);
+      /* Reset while the bright part of the gradient is outside the word. */
+      animation-timing-function: step-end;
+    }
+  }
+
+  .footer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: .7rem 1rem;
+    padding-top: clamp(.9rem, 1.5vw, 1.35rem);
+    border-top: 1px solid #7f9fd0a8;
+    font-size: clamp(.95rem, 1.16vw, 1.12rem);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-back-top {
+    justify-self: end;
+  }
+
+  /* At the end of the page the link cannot scroll past the fixed dock. */
+  @media (min-width: 641px) {
+    .footer-back-top {
+      margin-right: max(0px, calc(174px - max(var(--page-gutter), (100vw - var(--container)) / 2)));
+    }
+    .footer-bottom { grid-template-columns: 1fr auto minmax(max-content,1fr); }
+  }
+
+  @media (max-width: 56rem) {
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .footer-columns,
+    .footer-bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-links a {
+      padding-block: .32rem;
+    }
+
+    .footer-word-dot {
+      r: 3.4px;
+    }
+
+    .footer-back-top {
+      justify-self: start;
+    }
+  }
+</style>

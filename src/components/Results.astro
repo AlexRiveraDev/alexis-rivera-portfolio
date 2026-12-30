@@ -1,0 +1,116 @@
+---
+import ResultsFlow from './ResultsFlow.astro';
+import ResultsTrajectory from './ResultsTrajectory.astro';
+import DotPattern from './DotPattern.astro';
+import type { Locale } from '../data/locales';
+import { ui } from '../data/ui';
+import './results.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { results, viewProjects } = ui[locale];
+---
+
+<section class="portfolio-results" id="resultados" aria-labelledby="results-title" data-results>
+  <div class="container results-grid">
+    <div class="results-column">
+      <header class="results-intro">
+        <p class="results-eyebrow">{results.eyebrow}</p>
+        <h2 id="results-title">{results.headline} <span>{results.accent}</span></h2>
+      </header>
+
+      <article class="results-card results-card--projects" aria-labelledby="results-projects-title" data-results-dots>
+        <div class="results-dot-field" aria-hidden="true">
+          <DotPattern className="results-dot-layer" />
+        </div>
+
+        <svg class="results-card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor"
+          stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 5 44 16 24 27 4 16 24 5Z M13 21 4 26l20 11 20-11-9-5 M13 31 4 36l20 11 20-11-9-5" />
+        </svg>
+        <h3 id="results-projects-title"><span class="results-value">50+</span> {results.projects}</h3>
+        <p class="results-copy">{results.projectsCopy}</p>
+
+        <div class="results-sectors">
+          <h4>{results.sectorTitle}</h4>
+          <ul>{results.sectors.map((sector) => <li>{sector}</li>)}</ul>
+        </div>
+
+        <a class="results-projects-link" href="#proyectos">
+          {viewProjects}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 13 13 3M6.5 3H13v6.5" />
+          </svg>
+        </a>
+      </article>
+    </div>
+
+    <div class="results-column">
+      <article class="results-card results-card--automation" aria-labelledby="results-automation-title">
+        <svg class="results-card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="m20 17-8 12m16-12 8 12" />
+          <circle cx="24" cy="11" r="7" />
+          <circle cx="9" cy="35" r="7" />
+          <circle cx="39" cy="35" r="7" />
+        </svg>
+        <h3 id="results-automation-title"><span class="results-value">40+</span> {results.automation}</h3>
+        <p class="results-copy">{results.automationCopy}</p>
+
+        <ResultsFlow labels={results.flowNodes} description={results.flowDescription} />
+      </article>
+
+      <article class="results-card results-card--experience" aria-labelledby="results-experience-title">
+        <svg class="results-card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor"
+          stroke-width="2.7" stroke-linecap="round" aria-hidden="true">
+          <rect x="5" y="8" width="38" height="34" rx="4" />
+          <path d="M5 18h38M15 4v9m18-9v9" />
+        </svg>
+        <h3 id="results-experience-title"><span class="results-value">4+</span> {results.experience}</h3>
+        <p class="results-copy">{results.experienceCopy}</p>
+        <p class="results-extra">{results.discoverability}</p>
+
+        <ResultsTrajectory caption={results.trajectory} years={results.years} />
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  const results = document.querySelector<HTMLElement>('[data-results]');
+  const dots = results?.querySelector('[data-results-dots]');
+  const flow = results?.querySelector<HTMLElement>('[data-results-flow]');
+  const trajectory = results?.querySelector('[data-results-trajectory]');
+
+  if (results && dots && flow && trajectory && 'IntersectionObserver' in window) {
+    const revealThreshold = 0.22;
+    results.setAttribute('data-results-motion', '');
+
+    const visibility = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (target === dots) {
+          target.toggleAttribute('data-dots-visible', isIntersecting);
+        } else if (!isIntersecting) {
+          target.removeAttribute('data-revealed');
+        } else if (intersectionRatio >= revealThreshold) {
+          target.setAttribute('data-revealed', '');
+        }
+      }
+    }, { threshold: [0, revealThreshold] });
+
+    [dots, flow, trajectory].forEach((element) => visibility.observe(element));
+
+    const canAnimate = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    flow.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !canAnimate.matches) return;
+      flow.removeAttribute('data-revealed');
+      // Commit the animation reset before replaying the same CSS sequence.
+      void flow.offsetWidth;
+      flow.setAttribute('data-revealed', '');
+    });
+  }
+</script>

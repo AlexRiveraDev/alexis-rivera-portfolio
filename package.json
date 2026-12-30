@@ -1,0 +1,37 @@
+{
+  "name": "portafolio-alexis-rivera",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "astro check && astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "test": "node --test tests/*.test.mjs",
+    "test:robot": "node tests/robot.mjs",
+    "test:ui": "node tests/responsive.mjs && node tests/project-carousel.mjs && node tests/project-dialog.mjs && node tests/results.mjs && node tests/stack.mjs && node tests/experience.mjs && node tests/footer.mjs && node tests/locales.mjs",
+    "start": "node --env-file-if-exists=.env server/index.ts"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "microsoft-cognitiveservices-speech-sdk": "1.53.0",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "^24.19.5",
+    "playwright-core": "^1.56.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
+}

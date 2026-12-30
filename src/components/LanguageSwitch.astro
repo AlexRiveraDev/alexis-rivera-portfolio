@@ -1,0 +1,173 @@
+---
+import { languages, pageAnchors, type Locale } from '../data/locales';
+import { ui } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const alternate = locale === 'en' ? 'es' : 'en';
+const nextLanguage = languages[alternate];
+const anchors = ['top', ...pageAnchors];
+const hideDefault = anchors.map((id) => `html:has(#${id}:target) .language-switch [data-alternate]`).join(',\n');
+const showMatch = anchors.map((id) => `html:has(#${id}:target) .language-switch [data-section-link="${id}"]`).join(',\n');
+const anchoredFallback = `${hideDefault} { display: none }\n${showMatch} { display: grid }`;
+---
+
+<nav class="language-switch" aria-label={ui[locale].header.language} data-language-switch data-active={locale}>
+  <span class="language-pill" aria-hidden="true"></span>
+  {Object.entries(languages).map(([key, language]) => (
+    <a class="language-link" href={language.path} lang={language.lang} hreflang={language.lang}
+      data-language={key} data-language-path={language.path}
+      aria-label={language.name} aria-current={key === locale ? 'page' : undefined}
+      data-alternate={key === alternate ? '' : undefined}>{language.code}</a>
+  ))}
+  <noscript>
+    <style is:inline set:html={anchoredFallback}></style>
+    {anchors.map((id) => (
+      <a class="language-link" href={`${nextLanguage.path}#${id}`} lang={nextLanguage.lang} hreflang={nextLanguage.lang}
+        aria-label={nextLanguage.name} data-language={alternate} data-section-link={id}>{nextLanguage.code}</a>
+    ))}
+  </noscript>
+</nav>
+
+<script>
+  import { pageAnchors } from '../data/locales';
+
+  const selector = document.querySelector<HTMLElement>('[data-language-switch]');
+  if (selector) {
+    const links = [...selector.querySelectorAll<HTMLAnchorElement>('[data-language-path]')];
+    const sections = pageAnchors.map((id) => document.getElementById(id));
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let observedHash = '';
+    let anchorPending = false;
+
+    const updateLinks = () => {
+      frame = 0;
+      if (observedHash !== location.hash) {
+        observedHash = location.hash;
+        anchorPending = true;
+      }
+      const readingLine = Math.min(innerHeight * 0.25, 150);
+      const explicit = sections.find((section) => section && `#${section.id}` === observedHash);
+      const bounds = explicit?.getBoundingClientRect();
+      const explicitVisible = observedHash === '#top'
+        ? scrollY <= 1
+        : bounds && bounds.bottom > readingLine && bounds.top < innerHeight;
+      if (explicitVisible) anchorPending = false;
+
+      let anchor = '';
+      if ((explicit || observedHash === '#top') && (anchorPending || explicitVisible)) {
+        // Keep a newly selected anchor during the browser's native smooth scroll.
+        anchor = observedHash;
+      } else if (scrollY > 1) {
+        const section = sections.find((item) => {
+          const rect = item?.getBoundingClientRect();
+          return rect && rect.top <= readingLine && rect.bottom > readingLine;
+        });
+        if (section) anchor = `#${section.id}`;
+      }
+      for (const link of links) {
+        link.setAttribute('href', `${link.dataset.languagePath}${anchor}`);
+      }
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(updateLinks);
+    }, { passive: true });
+    window.addEventListener('hashchange', updateLinks);
+    window.addEventListener('scrollend', () => {
+      anchorPending = false;
+      updateLinks();
+    });
+    window.addEventListener('pageshow', () => {
+      delete selector.dataset.pending;
+      updateLinks();
+    });
+    updateLinks();
+
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        updateLinks();
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey || link.hasAttribute('aria-current') || reducedMotion.matches) return;
+
+        event.preventDefault();
+        if (selector.dataset.pending) return;
+        selector.dataset.pending = link.dataset.language;
+        const destination = link.href;
+        window.setTimeout(() => location.assign(destination), 200);
+      });
+    }
+  }
+</script>
+
+<style>
+  .language-switch {
+    --language-slot: 2rem;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(2, var(--language-slot));
+    align-items: center;
+    padding: 3px;
+    border: 1px solid #535353;
+    border-radius: 999px;
+    background: #2b2b2b;
+  }
+
+  .language-switch noscript {
+    display: contents;
+  }
+
+  .language-link {
+    display: grid;
+    grid-row: 1;
+    place-items: center;
+    min-height: 1.85rem;
+    border-radius: 999px;
+    color: #d3d3d3;
+    font-size: .79rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .language-link[data-language="es"] { grid-column: 1; }
+  .language-link[data-language="en"] { grid-column: 2; }
+  .language-link[data-section-link] { display: none; }
+
+  .language-pill {
+    position: absolute;
+    z-index: -1;
+    inset: 3px auto 3px 3px;
+    width: var(--language-slot);
+    border-radius: 999px;
+    background: var(--color-white);
+    transition: transform 200ms cubic-bezier(.2, .78, .3, 1);
+  }
+
+  .language-switch[data-active="en"]:not([data-pending]) .language-pill,
+  .language-switch[data-pending="en"] .language-pill {
+    transform: translateX(100%);
+  }
+
+  .language-switch:not([data-pending]) [aria-current="page"],
+  .language-switch[data-pending="es"] [data-language="es"],
+  .language-switch[data-pending="en"] [data-language="en"] {
+    color: #202020;
+  }
+
+  .language-link:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #2457f5;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-pill { transition: none; }
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+import DotPattern from './DotPattern.astro';
+import StackIcon from './StackIcon.astro';
+import type { Locale } from '../data/locales';
+import { ui } from '../data/ui';
+import './stack.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { stack, viewProjects } = ui[Astro.props.locale];
+
+type StackTool = { label: string; detail?: string } & (
+  | { brand: string; wordmark?: true }
+  | { image: string }
+  | { icon: 'search' | 'geo' | 'aeo' | 'performance' }
+);
+
+const cards = [
+  {
+    id: 'development',
+    icon: 'code',
+    tools: [
+      { label: 'WordPress', brand: 'wordpress' },
+      { label: 'WooCommerce', brand: 'woocommerce' },
+      { label: 'Shopify', brand: 'shopify' },
+      { label: 'Astro', brand: 'astro' },
+      { label: 'React', brand: 'react' },
+      { label: 'Next.js', brand: 'nextjs' },
+      { label: 'JavaScript', brand: 'javascript' },
+      { label: 'PHP', brand: 'php' },
+      { label: 'Tailwind', brand: 'tailwind' },
+      { label: 'Codex', brand: 'codex' },
+      { label: 'Claude Code', brand: 'claude-code' },
+    ],
+  },
+  {
+    id: 'positioning',
+    icon: 'search',
+    tools: [
+      { label: stack.technicalSeo, icon: 'search' },
+      { label: 'GEO', icon: 'geo' },
+      { label: 'AEO', icon: 'aeo' },
+      { label: 'Semrush', brand: 'semrush' },
+      { label: 'Ahrefs', brand: 'ahrefs', wordmark: true },
+      { label: 'Rank Math', brand: 'rank-math' },
+      { label: 'OpenSEO', image: 'openseo.webp' },
+    ],
+  },
+  {
+    id: 'measurement',
+    icon: 'chart',
+    tools: [
+      { label: 'GA4', detail: 'Google Analytics 4', brand: 'google-analytics' },
+      { label: 'Google Tag Manager', brand: 'google-tag-manager' },
+      { label: 'Google Search Console', brand: 'google' },
+      { label: 'Microsoft Clarity', brand: 'microsoft' },
+      { label: stack.performance, icon: 'performance' },
+    ],
+  },
+  {
+    id: 'integrations',
+    icon: 'layers',
+    tools: [
+      { label: 'n8n', brand: 'n8n' },
+      { label: 'Apps Script', image: 'apps-script.webp' },
+      { label: 'Zapier', brand: 'zapier', wordmark: true },
+      { label: 'HubSpot', brand: 'hubspot' },
+      { label: 'GoHighLevel', brand: 'gohighlevel' },
+      { label: 'Kommo', brand: 'kommo' },
+      { label: 'Odoo', brand: 'odoo', wordmark: true },
+    ],
+  },
+] satisfies {
+  id: keyof typeof stack.cards;
+  icon: 'code' | 'search' | 'chart' | 'layers';
+  tools: StackTool[];
+}[];
+
+const assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/stack/`;
+---
+
+<section class="portfolio-stack" id="stack" aria-labelledby="stack-title" data-stack>
+  <div class="stack-decoration" aria-hidden="true">
+    <div class="stack-dots stack-dots--top"><DotPattern className="stack-dots-motion" /></div>
+    <div class="stack-dots stack-dots--bottom"><DotPattern className="stack-dots-motion" /></div>
+  </div>
+
+  <div class="container">
+    <header class="stack-intro">
+      <div>
+        <p class="stack-eyebrow">{stack.eyebrow}</p>
+        <h2 id="stack-title">{stack.headline} <span>{stack.accent}</span></h2>
+      </div>
+      <p class="stack-intro-copy">{stack.intro}</p>
+    </header>
+
+    <div class="stack-grid">
+      {cards.map(({ id, icon, tools }, index) => (
+        <article class:list={['stack-card', `stack-card--${id}`, { 'stack-card--light': id !== 'integrations' }]}
+          aria-labelledby={`stack-${id}-title`} data-stack-card style={`--stack-delay: ${index * 60}ms`}>
+          {id === 'integrations' && <div class="stack-halo" aria-hidden="true"></div>}
+          <span class="stack-card-icon"><StackIcon name={icon} size={30} /></span>
+          <h3 id={`stack-${id}-title`}>{stack.cards[id].title}</h3>
+          <p class="stack-card-copy">{stack.cards[id].description}</p>
+
+          <ul class:list={['stack-tools', { 'stack-tools--development': id === 'development' }]} role="list">
+            {tools.map((tool) => {
+              const wordmark = 'wordmark' in tool && tool.wordmark;
+              return (
+                <li class="stack-tool">
+                  <span class:list={['stack-tool-icon', { 'stack-tool-icon--wordmark': wordmark }]} aria-hidden="true">
+                    {'brand' in tool ? (
+                      <svg width="28" height="28"><use href={`${assetBase}brands.svg#${tool.brand}`} width="100%" height="100%" /></svg>
+                    ) : 'image' in tool ? (
+                      <img src={`${assetBase}${tool.image}`} width="28" height="28" alt="" decoding="async" />
+                    ) : (
+                      <StackIcon name={tool.icon} size={26} />
+                    )}
+                  </span>
+                  <span class={wordmark ? 'stack-visually-hidden' : 'stack-tool-name'}>
+                    {tool.label}
+                    {'detail' in tool && tool.detail && <small>{tool.detail}</small>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <a class="stack-projects-link" href="#proyectos">{viewProjects} <StackIcon name="arrow" size={18} /></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const stack = document.querySelector<HTMLElement>('[data-stack]');
+  const cards = stack?.querySelectorAll('[data-stack-card]');
+  const integrations = stack?.querySelector('.stack-card--integrations');
+
+  if (stack && cards && 'IntersectionObserver' in window) {
+    const revealThreshold = 0.15;
+    stack.setAttribute('data-stack-motion', '');
+    const dotsVisibility = new IntersectionObserver(([entry]) => {
+      stack.toggleAttribute('data-stack-dots-visible', entry.isIntersecting);
+    }, { threshold: 0 });
+    dotsVisibility.observe(stack);
+
+    const visibility = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (target === integrations) target.toggleAttribute('data-halo-visible', isIntersecting);
+        if (!isIntersecting || intersectionRatio < revealThreshold) continue;
+
+        target.setAttribute('data-stack-revealed', '');
+        if (target !== integrations) visibility.unobserve(target);
+      }
+    }, { threshold: [0, revealThreshold] });
+    cards.forEach((card) => visibility.observe(card));
+  }
+</script>

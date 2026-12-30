@@ -1,0 +1,339 @@
+.portfolio-experience {
+  --experience-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: var(--header-height);
+  padding-block: clamp(3.25rem, 5.25vw, 5.5rem);
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+
+.experience-dots {
+  position: absolute;
+  z-index: -1;
+  width: min(41rem, 53vw);
+  color: var(--color-blue);
+  opacity: .36;
+  mask-image: radial-gradient(ellipse at 89% 9%, #000 25%, #000a 50%, transparent 77%);
+  pointer-events: none;
+}
+
+.experience-dots--top {
+  top: -4.5rem;
+  right: -4.25rem;
+  max-height: 17rem;
+}
+
+.experience-dots--bottom {
+  bottom: -7.5rem;
+  left: -4rem;
+  transform: rotate(177deg);
+}
+
+.experience-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.65rem);
+}
+
+.experience-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--color-blue);
+  font-family: var(--experience-mono);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.experience-intro h2 {
+  margin: 0;
+  font-size: clamp(2.3rem, 4.4vw, 4.05rem);
+  font-weight: 770;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+
+.experience-intro h2 span {
+  display: block;
+}
+
+.experience-cv {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--color-blue);
+  background: var(--color-white);
+  color: var(--color-blue);
+  box-shadow: none;
+}
+
+.experience-cv:is(:hover, :focus-visible) {
+  background: #f3f7ff;
+}
+
+.experience-profile {
+  margin-bottom: clamp(1.6rem, 3vw, 2.65rem);
+  padding-block-start: clamp(1rem, 2.15vw, 1.7rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.experience-profile h3,
+.experience-panel h3 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.3rem, 2.05vw, 1.65rem);
+  font-weight: 680;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+}
+
+.experience-profile p {
+  max-width: 76ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.55;
+}
+
+.experience-timeline {
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid #cfd9e7;
+  border-radius: clamp(.9rem, 1.35vw, 1.15rem);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.experience-entry {
+  --experience-padding: clamp(1.2rem, 2.45vw, 2.25rem);
+  --experience-gap: clamp(.9rem, 2.25vw, 2.1rem);
+  --experience-role-size: clamp(1.32rem, 2.02vw, 1.8rem);
+  --experience-marker-center: calc(var(--experience-role-size) * .59);
+  --experience-dot: .625rem;
+  display: grid;
+  grid-template-columns: [dates] 8rem
+    [rail] var(--experience-dot) [details] minmax(0, 1fr)
+    [results] minmax(0, clamp(10.75rem, 18.5vw, 15.2rem));
+  grid-template-rows: [start] var(--experience-padding) [job] auto [bottom] var(--experience-padding) [end];
+  column-gap: var(--experience-gap);
+  padding-inline: var(--experience-padding);
+}
+
+.experience-entry + .experience-entry {
+  box-shadow: inset 0 1px var(--color-border);
+}
+
+.experience-entry::before,
+.experience-entry::after {
+  grid-column: rail;
+  justify-self: center;
+  width: 1px;
+  background: #9db3f4;
+  content: "";
+}
+
+.experience-entry::before {
+  grid-row: start / job;
+  margin-block-end: calc(-1 * var(--experience-marker-center));
+}
+
+.experience-entry::after {
+  grid-row: job / end;
+  margin-block-start: var(--experience-marker-center);
+}
+
+.experience-entry:first-child::before,
+.experience-entry:last-child::after {
+  content: none;
+}
+
+.experience-marker {
+  z-index: 1;
+  grid-column: rail;
+  grid-row: job;
+  align-self: start;
+  justify-self: center;
+  width: var(--experience-dot);
+  height: var(--experience-dot);
+  margin-top: calc(var(--experience-marker-center) - var(--experience-dot) / 2);
+  border-radius: 50%;
+  background: var(--color-blue);
+}
+
+.experience-dates {
+  display: flex;
+  grid-column: dates;
+  grid-row: job;
+  flex-direction: column;
+  align-self: start;
+  gap: .17rem;
+  margin: .23em 0 0;
+  font-family: var(--experience-mono);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.experience-details {
+  grid-column: details;
+  grid-row: job;
+  min-width: 0;
+}
+
+.experience-details h3 {
+  margin: 0;
+  font-size: var(--experience-role-size);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+
+.experience-company {
+  margin: .3rem 0 .65rem;
+  color: #244bc7;
+  font-size: clamp(.95rem, 1.28vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.experience-description {
+  font-size: clamp(.98rem, 1.3vw, 1.1rem);
+  line-height: 1.55;
+}
+
+.experience-description p {
+  margin: 0 0 .7rem;
+}
+
+.experience-bullets,
+.experience-certifications {
+  display: grid;
+  gap: .6rem;
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.experience-bullets li::marker,
+.experience-certifications li::marker {
+  color: var(--color-blue);
+}
+
+.experience-results {
+  display: grid;
+  grid-column: results;
+  grid-row: job;
+  align-self: start;
+  gap: .45rem;
+  min-width: 0;
+  margin: .25rem 0 0;
+  padding: 0 0 .05rem clamp(.75rem, 1.4vw, 1.3rem);
+  border-inline-start: 1px solid #cbd7e8;
+  list-style: none;
+  font-size: clamp(.92rem, 1.15vw, 1.02rem);
+  font-weight: 680;
+  line-height: 1.4;
+}
+
+.experience-credentials {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  margin-top: clamp(1.4rem, 3.3vw, 2.8rem);
+}
+
+.experience-panel {
+  padding: clamp(1.15rem, 2.45vw, 2.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: clamp(.9rem, 1.35vw, 1.15rem);
+  background: var(--color-white);
+}
+
+.experience-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .95rem 1.4rem;
+  margin: 1rem 0 0;
+}
+
+.experience-skills dt,
+.experience-panel h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.experience-skills dd {
+  margin: .18rem 0 0;
+}
+
+.experience-education {
+  margin: 1rem 0 0;
+}
+
+.experience-education strong {
+  display: block;
+}
+
+.experience-panel h4 {
+  margin: 1rem 0 .4rem;
+}
+
+@media (max-width: 60rem) {
+  .experience-intro,
+  .experience-credentials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-entry {
+    grid-template-columns: [dates] 8rem [rail] var(--experience-dot) [details] minmax(0, 1fr);
+    grid-template-rows: [start] var(--experience-padding) [job] auto [outcomes] auto [bottom] var(--experience-padding) [end];
+  }
+
+  .experience-results {
+    grid-column: details;
+    grid-row: outcomes;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .experience-intro h2 span {
+    display: inline;
+  }
+
+  .experience-dots {
+    width: min(25rem, 85vw);
+  }
+
+  .experience-dots--top {
+    top: -2.75rem;
+  }
+
+  .experience-dots--bottom {
+    bottom: -3.75rem;
+  }
+
+  .experience-entry {
+    --experience-gap: .8rem;
+    --experience-padding: 1.1rem;
+    grid-template-columns: [rail] var(--experience-dot) [details] minmax(0, 1fr);
+    grid-template-rows: [start] var(--experience-padding) [period] auto [job] auto [outcomes] auto [bottom] var(--experience-padding) [end];
+  }
+
+  .experience-dates {
+    grid-column: details;
+    grid-row: period;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: .12rem .4rem;
+    margin: 0 0 .55rem;
+    font-size: .8rem;
+  }
+
+  .experience-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

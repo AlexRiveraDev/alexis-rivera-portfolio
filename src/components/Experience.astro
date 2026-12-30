@@ -1,0 +1,95 @@
+---
+import DotPattern from './DotPattern.astro';
+import Icon from './Icon.astro';
+import * as spanishCv from '../data/cv';
+import * as englishCv from '../data/cv.en';
+import type { Locale } from '../data/locales';
+import { ui } from '../data/ui';
+import './experience.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { education, professionalProfile, technicalSkills, workHistory } = locale === 'en' ? englishCv : spanishCv;
+const { experience, cv } = ui[locale];
+---
+
+<section class="portfolio-experience" id="experiencia" aria-labelledby="experience-title">
+  <div class="experience-dots experience-dots--top"><DotPattern /></div>
+  <div class="experience-dots experience-dots--bottom"><DotPattern /></div>
+
+  <div class="container">
+    <header class="experience-intro">
+      <div>
+        <p class="experience-eyebrow">{experience.eyebrow}</p>
+        <h2 id="experience-title">{experience.headline} <span>{experience.accent}</span></h2>
+      </div>
+      {cv.href && (
+        <a class="button experience-cv" href={cv.href} target="_blank" rel="noopener"
+          aria-label={cv.fullAccessible}>
+          {cv.full} <span class="button__arrow" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
+        </a>
+      )}
+    </header>
+
+    <section class="experience-profile" aria-labelledby="experience-profile-title">
+      <h3 id="experience-profile-title">{experience.profile}</h3>
+      <p>{professionalProfile}</p>
+    </section>
+
+    <ol class="experience-timeline" role="list" aria-label={experience.history}>
+      {workHistory.map(({ start, end, title, company, summary, bullets, bulletLabelSeparator = ' · ', results }) => (
+        <li class="experience-entry">
+          <p class="experience-dates">
+            <span><time datetime={start.datetime}>{start.label}</time> –</span>{' '}
+            <time datetime={end.datetime}>{end.label}</time>
+          </p>
+          <span class="experience-marker" aria-hidden="true"></span>
+          <div class="experience-details">
+            <h3>{title}</h3>
+            <p class="experience-company">{company}</p>
+            <div class="experience-description">
+              {summary && <p>{summary}</p>}
+              <ul class="experience-bullets">
+                {bullets.map(({ text, project }) => (
+                  <li>{project && <><strong>{project}</strong>{bulletLabelSeparator}</>}{text}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <ul class="experience-results" role="list" aria-label={experience.results}>
+            {results.map((result) => <li>{result}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+
+    <div class="experience-credentials">
+      <section class="experience-panel" aria-labelledby="experience-skills-title">
+        <h3 id="experience-skills-title">{experience.skills}</h3>
+        <dl class="experience-skills">
+          {technicalSkills.map(({ category, tools }) => (
+            <div>
+              <dt>{category}</dt>
+              <dd>{tools}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="experience-panel" aria-labelledby="experience-education-title">
+        <h3 id="experience-education-title">{experience.education}</h3>
+        <p class="experience-education">
+          <strong>{education.degree}</strong>
+          {education.university} (<time datetime={education.start}>{education.start}</time>-<time datetime={education.end}>{education.end}</time>)
+        </p>
+        <h4>{experience.certifications}</h4>
+        <ul class="experience-certifications">
+          {education.certifications.map((certification) => <li>{certification}</li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>

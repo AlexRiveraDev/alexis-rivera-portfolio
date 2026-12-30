@@ -1,0 +1,146 @@
+---
+import Icon from './Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import type { Locale } from '../data/locales';
+import { siteConfig, whatsappUrl } from '../data/site';
+import { navigationFor, ui } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { header: labels, cv } = ui[locale];
+const navigation = navigationFor(locale);
+---
+
+<header class="site-header" data-site-header>
+  <div class="site-header__inner container">
+    <a class="brand" href="#inicio" aria-label={labels.home}>
+      <span class="brand__mark" aria-hidden="true">AR</span>
+      <span class="brand__name">{siteConfig.shortName}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label={labels.primaryNav}>
+      <ul>
+        {navigation.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      {siteConfig.linkedinUrl ? (
+        <a class="social-link social-link--linkedin" href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={labels.linkedin}>
+          <Icon name="linkedin" />
+        </a>
+      ) : (
+        <span class="social-link social-link--linkedin is-disabled" role="img" aria-label={labels.linkedinPending} aria-disabled="true">
+          <Icon name="linkedin" />
+        </span>
+      )}
+      <a class="social-link social-link--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={labels.whatsapp}>
+        <Icon name="whatsapp" />
+      </a>
+      {cv.href ? (
+        <a
+          class="button header-cv"
+          href={cv.href}
+          target="_blank"
+          rel="noopener"
+          aria-label={cv.accessible}
+        >{cv.label} <span aria-hidden="true">↓</span></a>
+      ) : (
+        <span class="button header-cv is-disabled" aria-disabled="true" title={cv.pending}>{cv.label} <span aria-hidden="true">↓</span></span>
+      )}
+      <LanguageSwitch {locale} />
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={labels.openMenu}
+        data-menu-toggle data-open-label={labels.openMenu} data-close-label={labels.closeMenu}>
+        <span class="menu-icon menu-icon--open"><Icon name="menu" /></span>
+        <span class="menu-icon menu-icon--close"><Icon name="close" /></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label={labels.mobileNav}>
+      <ul>
+        {navigation.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    {cv.href ? (
+      <a
+        class="button mobile-cv"
+        href={cv.href}
+        target="_blank"
+        rel="noopener"
+        aria-label={cv.accessible}
+      >{cv.label} <span aria-hidden="true">↓</span></a>
+    ) : (
+      <span class="button mobile-cv is-disabled" aria-disabled="true">{cv.mobilePending}</span>
+    )}
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  if (header && toggle && menu) {
+    let lastY = window.scrollY;
+    let accumulated = 0;
+    let ticking = false;
+
+    const menuOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const showHeader = () => header.classList.remove('is-hidden');
+
+    const updateHeader = () => {
+      const currentY = Math.max(window.scrollY, 0);
+      const delta = currentY - lastY;
+      const sameDirection = Math.sign(delta) === Math.sign(accumulated);
+      accumulated = sameDirection ? accumulated + delta : delta;
+
+      if (currentY <= 80 || menuOpen() || header.matches(':focus-within')) {
+        showHeader();
+        accumulated = 0;
+      } else if (accumulated >= 12) {
+        header.classList.add('is-hidden');
+        accumulated = 0;
+      } else if (accumulated <= -12) {
+        showHeader();
+        accumulated = 0;
+      }
+
+      header.classList.toggle('is-scrolled', currentY > 12);
+      lastY = currentY;
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    const setMenu = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', toggle.dataset[open ? 'closeLabel' : 'openLabel'] ?? '');
+      menu.hidden = !open;
+      header.classList.toggle('menu-is-open', open);
+      if (open) showHeader();
+    };
+
+    toggle.addEventListener('click', () => setMenu(!menuOpen()));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setMenu(false);
+    });
+    header.addEventListener('focusin', showHeader);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 960 && menuOpen()) setMenu(false);
+    });
+  }
+</script>

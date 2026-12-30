@@ -1,0 +1,280 @@
+{
+  "eurolab": {
+    "summary": "E-commerce and distributor recruitment",
+    "description": [
+      "I built an online store for Eurolab, a brand that sells anabolic products and SARMs to the bodybuilding market. The project pairs a high-contrast visual identity with a structure that makes it easy to browse and buy products and inquire about becoming a distributor.",
+      "Product catalog and shopping cart: Product cards show images, names, prices, and purchase options to make it easier to select items.",
+      "Distributor recruitment: A dedicated section explains the distribution opportunity and directs interested visitors to the sales team.",
+      "Promotions and bundles: The homepage showcases product combinations and featured offers.",
+      "Authenticity information: A dedicated section helps buyers identify genuine products.",
+      "Custom visual design: Black and gold styling, graphics, and promotional blocks carry the packaging’s visual identity into the online store.",
+      "Content and customer trust: Articles and testimonials supplement the catalog and give customers more context about the brand.",
+      "Libraries identified: Lenis · Leaflet."
+    ]
+  },
+  "german-labs": {
+    "summary": "E-commerce with Kommo sales integration",
+    "description": [
+      "I built a Next.js store for The German Labs, a bodybuilding brand whose catalog includes SARMs such as Andarine. The site showcases products, captures leads, and connects to Kommo to support sales operations.",
+      "Kommo integration: The website connects to the CRM to support sales management and track inventory and stock information.",
+      "Tabbed product browsing: The homepage groups each product’s image, specifications, description, and purchase options into tabs for quick browsing.",
+      "Lead capture through catalog downloads: A name and email form records potential buyers who request the catalog.",
+      "Product catalog and shopping cart: Featured products include images, names, prices, links to product pages, and add-to-cart buttons.",
+      "Promotions and bundles: Dedicated areas highlight offers and product bundles as visitors browse.",
+      "Product verification: A section directs buyers to the authenticity check.",
+      "Custom visual identity: Green and white styling, sports imagery, and packaging photography are complemented by customer testimonials.",
+      "Integration: Kommo CRM · Inventory and stock information."
+    ]
+  },
+  "genli-pharma": {
+    "summary": "Pharmaceutical e-commerce and distributor recruitment",
+    "description": [
+      "I developed an e-commerce platform for Genli Pharma, a brand specializing in somatropin, a growth hormone sold under the Gentropin line. The platform connects product discovery, purchasing, and customer support, with sales tools for buyers and distributors.",
+      "Distributor calculator: An interactive tool lets users choose a product and monthly volume to estimate investment, sales, and margins.",
+      "Product catalog and shopping cart: Product pages show photos, prices, available formats, and key features to help customers browse and choose products.",
+      "Distributor program: A dedicated page outlines commercial terms and onboarding and provides a contact for prospective distributors.",
+      "Integrated customer support: Site chat and WhatsApp offer separate paths for general inquiries, quotes, and distributor applications.",
+      "Promotions and bundles: Offers, discounts, and product combinations are available for individual and bulk purchases.",
+      "Buyer information: FAQs cover orders, payment, and shipping, alongside company information and customer reviews.",
+      "Responsive design: A light, blue, and turquoise palette suits the pharmaceutical sector, and components adapt to different screen sizes.",
+      "Support channels: WhatsApp · Website chat."
+    ]
+  },
+  "tenon": {
+    "summary": "Smart-lock e-commerce with buying guidance",
+    "description": [
+      "I built an online store for Tenon, a smart-lock and access-control brand serving homes, offices, and hospitality properties. I organized technical and sales information to help buyers choose the right model, complete their purchase, and get after-sales support.",
+      "Model comparison: A table compares unlocking methods, connectivity, and use cases so buyers can see how the locks differ.",
+      "Detailed product pages: Galleries, features, door compatibility, access methods, FAQs, and downloadable technical specifications.",
+      "Shopify e-commerce: Visitors can browse locks and accessories, select quantities, and use the shopping cart in one place.",
+      "Navigation by use case: Products are grouped by series and installation location, including entry doors, interiors, exteriors, offices, and hospitality properties.",
+      "Structured after-sales support: A form collects the model, serial number, purchase details, and request type to streamline support and warranty claims.",
+      "Sales inquiries via WhatsApp: Customers can get product advice and submit distributor, project, or bulk-order inquiries.",
+      "Integration: WhatsApp.",
+      "Analytics: Microsoft Clarity."
+    ]
+  },
+  "piso-by-devam": {
+    "summary": "Real estate website, CRM, and automated support",
+    "description": [
+      "I built a website for Piso by Devam, a real estate developer that sells houses and apartments. The site presents its developments and connects inquiries and lead management to Kommo CRM.",
+      "WhatsApp connected to Kommo: All WhatsApp links feed into the CRM to centralize conversations, manage leads, and organize them with tags.",
+      "Support and follow-up chatbot: I built a Kommo chatbot to answer questions about houses, apartments, development features, and purchase options and to follow up with prospects.",
+      "Dedicated development pages: Floor plans, dimensions, layouts, amenities, and indicative prices help visitors research properties before contacting sales.",
+      "Buyer lead capture: Forms collect contact details and initial information to help the sales team understand and respond to each prospect.",
+      "Development catalog: Developments are organized by name, location, and sales status, with links to their detail pages.",
+      "Location and surroundings: Maps and information about transport links put each property in context.",
+      "Integrations: Kommo CRM · WhatsApp · Google Maps.",
+      "Analytics: Google Tag Manager."
+    ]
+  },
+  "parfo-lab": {
+    "summary": "Student recruitment, CRM, and automated support",
+    "description": [
+      "I built a website for Parfo Lab, a laboratory specializing in perfumery training and fragrance workshops for companies. Connected to Kommo CRM, the site presents services, captures leads, automates initial support, and facilitates enrollment in its perfumery diploma program.",
+      "WhatsApp connected to Kommo: All WhatsApp links feed into the CRM to centralize conversations, manage leads, and organize them with tags.",
+      "Support and follow-up chatbot: I built a chatbot in Kommo to answer common questions about the diploma program and corporate workshops and to follow up with prospects.",
+      "Lead capture for the diploma program: A landing page with a form and calls to action lets visitors request information and get personalized support.",
+      "Stripe enrollment: Separate payment links support one-time payments and monthly installments.",
+      "Organized course information: Tabs make it easier to explore the syllabus, entry and graduate profiles, payment options, and what the course kit includes.",
+      "Enrollment resources: Instructor profiles, written and video testimonials, benefits, and FAQs are presented in a visual style that reflects the craft of perfumery.",
+      "Analytics: Google Tag Manager · Microsoft Clarity."
+    ]
+  },
+  "mesofrance": {
+    "summary": "E-commerce for professional mesotherapy and nutricosmetics",
+    "description": [
+      "I built an online store for Mesofrance, which offers mesotherapy products, capsules, and supplements for aesthetics professionals, clinics, and spas. The store connects product sales with authenticity checks, the distributor network, and specialized training.",
+      "Authenticity check: Customers can enter a batch code or serial number from the packaging to verify a product.",
+      "Interactive distributor map: Locations and contact details help visitors find retailers and connect with the sales network.",
+      "Product catalog and shopping cart: Product pages with images, formats, prices, and quantity selectors are grouped into categories for easier browsing.",
+      "Retail and wholesale: Separate sections cover promotions, bundles, and bulk-purchase terms.",
+      "Training access: A link to Mesofrance’s course portal makes training part of the customer offering.",
+      "Customer support: Website chat, WhatsApp, and FAQs address questions about purchases, distribution, and products.",
+      "Custom design: A blue, white, and dark-toned interface uses detailed product cards and sections highlighting the catalog, promotions, and services.",
+      "Maps: Leaflet.",
+      "Support channels: WhatsApp · Website chat."
+    ]
+  },
+  "general-paint": {
+    "summary": "Interactive catalog and lead generation",
+    "description": [
+      "I built a catalog website that combines technical information, interactive tools, and contact options. It helps customers identify the right product, explore colors, and get advice for their project.",
+      "Interactive recommendation quiz: Questions about the surface and project requirements guide customers toward suitable products in the catalog.",
+      "AI-powered room visualizer: I integrated Wizart to let customers try the brand’s colors in sample rooms or on photos of their own spaces.",
+      "Custom product cards: Images, technical descriptions, key features, and available sizes help visitors compare products before opening the full specifications.",
+      "Color catalog: Shades are grouped into color families and labeled with codes so customers can identify and communicate their choices.",
+      "Paint calculators: Customers can estimate material quantities and costs based on surface area to plan their projects.",
+      "Contact from each product page: A side panel with a form and WhatsApp link connects catalog visitors to the sales team.",
+      "Distributor network: An interactive map helps visitors find retailers, and a landing page with a form captures prospective distributors.",
+      "Sustainability: A multipage section organizes and presents General Paint’s initiatives and projects."
+    ]
+  },
+  "devox": {
+    "summary": "Industrial catalog and sales automation",
+    "description": [
+      "I built an industrial coatings catalog that connects product research with technical documentation and quote requests. The site pairs an industry-appropriate interface with tools that help visitors choose a product and contact sales.",
+      "Automated delivery of technical datasheets: I connected side-panel forms to Google Apps Script to identify the requested product and email its datasheet, automating a repetitive support task.",
+      "Quote lead capture: I added a second side-panel form to each product page to record inquiries and support sales follow-up.",
+      "Catalog organized by technical criteria: Navigation by resin, surface, industry, specification, and system helps visitors find solutions for their application.",
+      "Specialized product pages: Descriptions, features, and recommended uses support technical evaluation before a visitor requests more information.",
+      "RAL color gallery: Shades are grouped by color family and labeled with codes to help visitors identify and communicate their requested color.",
+      "Industrial interface design: The visual presentation prioritizes the catalog, technical information, and ways to contact sales."
+    ]
+  },
+  "mesofrance-cursos": {
+    "summary": "Learning platform with assessments and verifiable certificates",
+    "description": [
+      "I built a platform to sell and manage online courses in mesotherapy, aesthetic medicine, and aesthetic devices. It connects enrollment with learning, progress tracking, and course completion certificates.",
+      "Verifiable digital certificates: Personalized PDF certificates include a unique code, and a public page displays the student’s name, the course, and the issue date.",
+      "Assessments and completion requirements: Quizzes and passing criteria are tied to lesson completion and certificate issuance.",
+      "Student experience: Courses are organized into modules and lessons, with videos, downloadable resources, and saved progress so students can return where they left off.",
+      "Searchable, filterable catalog: Courses are grouped by specialty and by beginner, intermediate, or advanced level to make them easier to find.",
+      "Enrollment-focused course pages: Syllabi, duration, prerequisites, instructors, pricing, and access details are available before purchase.",
+      "Course sales: Purchase buttons, a shopping cart, and account-based access are integrated into the platform.",
+      "Brand connection: Links to the official Mesofrance store and WhatsApp support give prospective students a way to get help."
+    ]
+  },
+  "wooderful-life": {
+    "summary": "E-commerce for handcrafted music boxes",
+    "description": [
+      "I built a Wix Studio store for Wooderful Life México, a maker of handcrafted wooden music boxes for children, collectors, and gift buyers. I designed the shopping experience to showcase the details of each piece and make it easy to choose and buy.",
+      "Manageable catalog with Wix Stores: Products, prices, promotions, and availability are managed in Wix Stores and connected to the shopping cart.",
+      "Quick product views: Customers can check details for different pieces from the catalog without interrupting their shopping.",
+      "Detailed product pages: Image galleries, dimensions, melodies, and mechanism details highlight what makes each music box distinctive.",
+      "Seasonal collections: The site organizes all-occasion and Christmas models and uses banners to direct customers to the corresponding collections.",
+      "Pre- and post-purchase support: WhatsApp access and FAQs cover payments, shipping, invoicing, and warranties.",
+      "Showcasing craftsmanship: Sections about materials, production, and musical mechanisms use a green, beige, and yellow palette that complements the products.",
+      "Integration: WhatsApp."
+    ]
+  },
+  "dna-cursos": {
+    "summary": "Learning platform and migration from Kajabi",
+    "description": [
+      "I migrated Grupo DNA’s course website from Kajabi to WordPress and implemented Tutor LMS for learning management. I organized the courses so prospective students could move from browsing content to enrolling and purchasing.",
+      "Migration from Kajabi: Course content was moved and reorganized, with its structure and presentation adapted to WordPress.",
+      "Tutor LMS implementation: Courses, lessons, and categories are organized in Tutor LMS to simplify administration.",
+      "Course sales with WooCommerce: Paid courses are connected to the shopping cart and purchase flow.",
+      "Student registration and access: Registration, sign-in, and password recovery let students access the learning platform.",
+      "Course catalog and detail pages: Courses are grouped by specialty, including fitness and mesotherapy, with information about content, duration, author, and price.",
+      "User guidance: A dedicated platform guide helps students get started.",
+      "Group visual identity: Green, white, and black styling, sports imagery, and consistent layouts tie the different training areas together.",
+      "Migration: Kajabi → WordPress."
+    ]
+  },
+  "keeg": {
+    "summary": "Lead capture, qualification, and automated follow-up",
+    "description": [
+      "I built a landing page for Keeg, a marketing and sales development agency, to reach businesses looking to identify where prospects drop out of their sales process. The page was built in GoHighLevel with HTML and CSS, custom JavaScript, and embedded shortcodes.",
+      "Conditional automation workflows: Follow-up paths depend on a prospect’s response and include a tailored sequence for those who do not reply.",
+      "Quiz-based qualification: Answers help identify each lead’s profile and support sales prioritization.",
+      "Email and WhatsApp follow-up: Messages are triggered after registration to keep prospects engaged and guide them to the next step in the funnel.",
+      "Lead capture connected to GoHighLevel: The form feeds the CRM and automated workflows so each new lead can be followed up within the sales process.",
+      "Conversion-focused structure: The page explains the diagnostic, the problems it addresses, reference cases, and FAQs, with calls to action throughout.",
+      "Implementation: GoHighLevel builder · Custom code · Embedded shortcodes.",
+      "Automation: Conditional workflows · Email · WhatsApp · Lead qualification."
+    ]
+  },
+  "wipafy": {
+    "summary": "Music marketing website and client acquisition",
+    "description": [
+      "I built a WordPress website for Wipafy, an agency that provides advertising, marketing, and digital development for artists, bands, record labels, and event promoters. I organized the services around each audience’s needs and made it easy to request a sales demo.",
+      "Lead capture by audience type: The form asks visitors to identify their profile so the sales team has context from the first contact.",
+      "Audience-specific paths: Separate entry points for event promoters and for artists or labels address the needs of each group.",
+      "Service overview: Sections explain digital advertising, management of sales assets, merchandise stores, and automation.",
+      "Demo requests: Calls to action throughout the page lead to a reCAPTCHA-protected form that collects name, email, profile, and message.",
+      "Cases and testimonials: Sections highlight campaigns, projects, and client experiences.",
+      "FAQs: Expandable answers address common questions before visitors get in touch.",
+      "Music-focused visual identity: Concert and artist imagery, dark backgrounds, and turquoise accents connect the brand with its audience.",
+      "Lead capture: Audience-specific form · reCAPTCHA."
+    ]
+  },
+  "4-limits": {
+    "summary": "E-commerce for a fitness brand",
+    "description": [
+      "I built an online store for strength-training customers, combining a sports-focused visual identity with tools to browse products, find promotions, and contact the brand.",
+      "Catalog and shopping experience: Categories, search, product pages, quick views, and a cart make it easier to browse and choose products.",
+      "Distributor network: An interactive map and form connect visitors with retailers and capture inquiries from potential distributors.",
+      "WhatsApp support: Contact links throughout the store help shoppers ask product questions and continue sales conversations.",
+      "Promotions and featured products: Banners, bundles, and featured-product sections give campaigns visibility throughout the shopping experience.",
+      "Authenticity information: A dedicated section explains how to check QR codes and identifying marks on the packaging.",
+      "Blog and newsletter signups: Training and fitness content is accompanied by a newsletter subscription form.",
+      "Sports-focused visual design: Prominent images, strong contrasts, and category links reflect the brand’s identity.",
+      "Integrations: WhatsApp · MapHub."
+    ]
+  },
+  "biopharma": {
+    "summary": "E-commerce, CRM implementation, and sales training",
+    "description": [
+      "I built an online store with Astro and Tailwind CSS and implemented GoHighLevel to support sales operations. The project included setting up the account, organizing leads, and training the sales team.",
+      "GoHighLevel implementation: I created and configured the CRM account to centralize contacts and group them by profile and category for easier handling of sales inquiries.",
+      "Sales team training: I showed the team how to assess and qualify leads in GoHighLevel, assign them to categories, and follow up with each contact.",
+      "WhatsApp support: Links in banners and calls to action let customers ask about promotions and contact a sales representative directly.",
+      "Catalog and featured products: Product pages, visual sections, and add-to-cart links help customers browse and choose items.",
+      "Dedicated support channels: Separate options handle general inquiries, distributor requests, and email contact.",
+      "FAQs: Guidance on product advice, order tracking, payment methods, and identifying genuine products.",
+      "Blog and subscriptions: A training and fitness blog includes a form to capture new subscribers.",
+      "Visual identity: White, turquoise, and navy styling reflects the brand and keeps the catalog easy to scan.",
+      "Integrations: GoHighLevel CRM · WhatsApp."
+    ]
+  },
+  "conducto-asesores": {
+    "summary": "Corporate quote tool, CRM, and sales automation",
+    "description": [
+      "I built a website for an insurance advisory firm and a corporate quote tool that connects lead capture with sales operations. I integrated HubSpot CRM and created automations with n8n and the Meta API to follow up on inquiries, appointments, and policy purchases.",
+      "HubSpot integration: Prospect records and information are centralized so the team can follow up on inquiries and sales opportunities.",
+      "Corporate quote tool in JavaScript: A tool for Transportes Castores employees runs on a companion website with its own domain.",
+      "Employee database: I created a database of employee information to support individualized quote calculations.",
+      "Automations with n8n and the Meta API: Workflows follow up on inquiries and send messages and reminders throughout the sales process.",
+      "Automated scheduling: Calendar integrations let users book consultations and help assign meetings to advisors.",
+      "Information requests for registration: Automated messages collect the information needed to move each request forward.",
+      "Post-purchase follow-up: Customers receive messages outlining the policies they purchased and their features.",
+      "Segmented insurance catalog: Personal and business insurance options are organized to help visitors find suitable coverage.",
+      "Content and brand trust: Articles, reviews, and company information complement the insurance offering.",
+      "Data: Employee database used to calculate quotes."
+    ]
+  },
+  "torre-neen": {
+    "summary": "Real estate website with virtual tours and Odoo integration",
+    "description": [
+      "I built a sales website for Torre Neen, a residential building in León, Guanajuato. The site supports apartment sales with virtual tours, visit booking, and integrations with Odoo CRM and ERP.",
+      "Lead follow-up in Odoo: Website submissions feed the CRM to centralize leads and support follow-up throughout the purchase process.",
+      "Availability and payment tracking: Odoo ERP manages available units and tracks payments associated with real estate transactions.",
+      "360° virtual tours: Interactive views let visitors explore the interiors before an in-person visit.",
+      "Online appointment booking: A calendar powered by Booked shows available dates and lets visitors request a showroom tour.",
+      "Pages by unit model: Floor area, layouts, specifications, photos, and overhead views help buyers compare apartments.",
+      "Amenities gallery: Visuals show the rooftop garden, grilling area, pet park, and business center.",
+      "Contact via WhatsApp: Calls to action and a floating button connect visitors with the sales team.",
+      "Integrations: Odoo CRM and ERP · Panoraven · WhatsApp.",
+      "Analytics: Google Analytics 4 · Google Tag Manager."
+    ]
+  },
+  "kadai": {
+    "summary": "Body care e-commerce and wholesale lead generation",
+    "description": [
+      "I built a WordPress and WooCommerce store for Kadai, a body care and wellness brand that offers topical creams such as Active and Tonific and the H-Detox drink. The site connects product browsing, retail sales, and distributor recruitment.",
+      "Manageable catalog: WooCommerce products can be updated with images, descriptions, and prices from the WordPress dashboard.",
+      "Wholesale lead capture: A form collects names, email addresses, and phone numbers from potential distributors and directs them to sales.",
+      "Purchase-focused presentation: Cards show a product photo, name, short description, use, price, and purchase button.",
+      "Launch promotions: The main banner highlights the featured product and gives visitors a direct way to buy.",
+      "FAQs by topic: Tabs organize answers about purchases, wholesale terms, and product features.",
+      "Testimonials and store navigation: Customer testimonials complement quick access to products, distributors, search, account, and cart.",
+      "Visual identity: Blue, white, and magenta styling, clear information hierarchy, and prominent buttons make the store easy to explore."
+    ]
+  },
+  "grupo-dna": {
+    "summary": "Corporate website and distributor recruitment",
+    "description": [
+      "I built a WordPress page that presents Grupo DNA’s offering. The company develops, manufactures, and packages sports nutrition, cosmetics, and wellness products. I organized the content so visitors could explore its business lines, learn about distribution opportunities, and contact sales.",
+      "Distributor recruitment: Calls to action and a form capture interested prospects, collect their requirements, and help the sales team follow up.",
+      "Portfolio organized by category: Cosmetics, sports supplements, and other product lines help visitors identify products they could distribute.",
+      "Distributor offering: Dedicated sections explain the benefits, support, training, and materials available to help distributors grow their businesses.",
+      "Purchase process: A visual walkthrough explains product selection, quote requests, payment, and verification so visitors know what to expect.",
+      "Sales advisory team: A dedicated section introduces the commercial contacts who can answer questions from prospective distributors.",
+      "Navigation across the group: Links to the laboratory, distribution, and courses connect the group’s different activities.",
+      "Visual identity: A mostly white and green design uses product imagery and content sections to organize a diverse offering."
+    ],
+    "desktopAlt": "Desktop screenshot of the Grupo DNA distributors page",
+    "mobileAlt": "Mobile screenshot of the Grupo DNA distributors page"
+  }
+}

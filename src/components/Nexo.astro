@@ -1,0 +1,98 @@
+---
+import { ui } from '../data/ui';
+import { siteConfig, whatsappUrl } from '../data/site';
+import type { Locale } from '../data/locales';
+import './nexo.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { cv } = ui[locale];
+const t = (es:string, en:string) => locale === 'es' ? es : en;
+const heading = t('Asistente virtual de Alexis Rivera', "Alexis Rivera's virtual assistant");
+const suggestions = {
+  experience:t('Experiencia profesional','Work experience'), projects:t('Proyectos','Projects'),
+  skills:t('Habilidades técnicas','Technical skills'), services:t('Servicios','Services'),
+  cv:cv.label, contact:t('Contactar a Alexis','Contact Alexis')
+};
+const links = {
+  contact: ['#contacto', 'Ver información de contacto', 'View contact information'],
+  results: ['#resultados', 'Ver resultados', 'View results'],
+  projects: ['#proyectos', 'Ver proyectos', 'Explore projects'],
+  experience: ['#experiencia', 'Consultar experiencia profesional', 'View professional experience'],
+  skills: ['#stack', 'Explorar habilidades', 'Explore skills'],
+  esCV: [ui.es.cv.href, 'Descargar CV', 'Download CV'],
+  enCV: [ui.en.cv.href, 'Descargar CV', 'Download CV'],
+  linkedin: [siteConfig.linkedinUrl, 'Abrir LinkedIn', 'Open LinkedIn'],
+  whatsapp: [whatsappUrl, 'Contactar por WhatsApp', 'Contact via WhatsApp']
+};
+const states = {
+  starting:t('Preparando micrófono…','Starting microphone…'), recognizing:t('Transcribiendo…','Transcribing…'),
+  preparing:t('Preparando audio…','Preparing audio…'), error:t('Voz en pausa','Voice paused'),
+  ready:t('Pulsa Hablar para empezar','Tap Talk to start'), next:t('Siguiente pregunta…','Next question…'), listening:t('Te escucho…','Listening…'),
+  thinking:t('Pensando…','Thinking…'), responding:t('Respondiendo…','Responding…'),
+  muted:t('Micrófono silenciado','Microphone muted'), ended:t('Conversación finalizada','Conversation ended')
+};
+const field=t('Escribe tu pregunta…','Type your question…');
+---
+<section id="nexo" class="nexo" role="dialog" aria-labelledby="nexo-name" aria-describedby="nexo-description" data-lang={locale} data-links={JSON.stringify(links)} inert>
+ <div class="nexo-content">
+  <div class="nexo-bar">
+   <div><h2 id="nexo-name">Nexo</h2><p id="nexo-description">{heading}</p></div>
+   <button data-new aria-label={t('Nueva conversación','New conversation')} title={t('Nueva conversación','New conversation')}><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button data-minimize aria-label={t('Minimizar','Minimize')}><svg viewBox="0 0 24 24"><path d="M4 14h16"/></svg></button>
+   <button data-close aria-label={t('Cerrar conversación','Close conversation')}><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="nexo-tabs" role="tablist" aria-label={t('Modalidad','Mode')}>
+   <button role="tab" id="nexo-chat" aria-controls="nexo-thread" aria-selected="true">
+    <svg viewBox="0 0 24 24"><path d="M21.5 11.5c0 4.9-4.25 8.65-9.5 8.65-1.45 0-2.8-.26-4.03-.78l-5.1 1.72 1.41-4.63a8 8 0 0 1-1.78-4.96c0-4.78 4.26-8.65 9.5-8.65s9.5 3.87 9.5 8.65Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg>Chat
+   </button>
+   <button role="tab" id="nexo-voice" aria-controls="nexo-call" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24"><rect x="8.6" y="2" width="6.8" height="13" rx="3.4"/><path d="M5 10.5V12a7 7 0 0 0 14 0v-1.5M12 19v3M9 22h6"/></svg>{t('Voz','Voice')}
+   </button>
+  </div>
+  <div id="nexo-thread" role="tabpanel" aria-labelledby="nexo-chat">
+   <div class="nexo-history">
+    <div data-slot="chat"></div>
+    <div class="nexo-scroll" tabindex="0" role="log" aria-label={t('Conversación','Conversation')}>
+     <div class="nexo-bubble">{t('¡Hola! 👋 Soy Nexo, el asistente virtual de Alexis Rivera. Puedo ayudarte a conocer su experiencia, proyectos, habilidades y servicios.',"Hi! 👋 I'm Nexo, Alexis Rivera's virtual assistant. I can help you explore his experience, projects, skills, and services.")}<br/><br/>{t('¿Qué te gustaría descubrir?', 'What would you like to discover?')}</div>
+     <div class="nexo-dots" hidden role="status" aria-label={t('Nexo está escribiendo','Nexo is typing')}><i></i><i></i><i></i></div>
+    </div>
+   </div>
+   <div class="nexo-options" role="group" aria-label={t('Accesos directos','Quick links')}>
+    {Object.entries(suggestions).map(([key,label])=><button data-topic={key}>{label}</button>)}
+   </div>
+   <p class="nexo-privacy">{t('DeepSeek puede procesar tus consultas. Evita datos sensibles.','DeepSeek may process your messages. Avoid sensitive information.')}</p>
+   <form>
+    <textarea rows="1" maxlength="600" aria-label={field} placeholder={field}></textarea>
+    <button type="button" data-stop hidden aria-label={t('Detener respuesta','Stop response')}><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg></button>
+    <button type="submit"  aria-label={t('Enviar mensaje','Send message')} disabled><svg viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></button>
+   </form>
+  </div>
+  <div id="nexo-call" role="tabpanel" aria-labelledby="nexo-voice" hidden>
+   <div data-slot="voice"></div>
+   <div class="nexo-wave" aria-hidden="true">{Array.from({length:35},(_,i)=>{
+     const x = Math.abs(i-17)
+     const h = 8 + 87*Math.exp(-x*x/7)+ 46*Math.exp(-((x-9)**2)/7)
+     return <i style={`height:${h}%;animation-delay:${-i*.123}s`}></i>
+   })}</div>
+   <div class="nexo-caption" role="status" aria-atomic="true">
+     <h3>{Object.entries(states).map(([key,label])=><span data-state-label={key} hidden>{label}</span>)}</h3>
+     <p></p>
+   </div>
+   <div class="nexo-controls">
+    <button data-mute>
+     <span><svg viewBox="0 0 24 24"><path d="M8.5 12V5.5a3.5 3.5 0 0 1 7 0V12a3.5 3.5 0 0 1-7 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/><path class="nexo-slash" d="M3 21 21 3"/></svg></span>
+     <b>{t('Silenciar','Mute')}</b><b hidden>{t('Reactivar','Unmute')}</b><b hidden>{t('Hablar','Talk')}</b><b hidden>{t('Interrumpir','Interrupt')}</b>
+    </button>
+    <button data-end><span><svg viewBox="0 0 24 24"><path d="M2 13c2-7 18-7 20 0v3a1 1 0 0 1-1.2 1l-4-1a1 1 0 0 1-.8-1v-3a15 15 0 0 0-8 0v3a1 1 0 0 1-.8 1l-4 1A1 1 0 0 1 2 16Z"/></svg></span>{t('Finalizar','End')}</button>
+   </div>
+   <small>{t('Azure procesa el audio y DeepSeek puede recibir el texto. Escucha por turnos hasta finalizar.','Azure processes audio. DeepSeek may receive text. Listening resumes after each reply until you end.')}</small>
+  </div>
+ </div>
+ <div class="nexo-confirm" role="alertdialog" aria-labelledby="nexo-question" hidden>
+   <h3 id="nexo-question">{t('¿Cerrar la conversación?', 'Close this conversation?')}</h3>
+   <p>{t('Se borrarán los mensajes de esta sesión.', 'This will delete the messages in this session.')}</p>
+   <button data-keep>{t('Continuar conversación','Keep chatting')}</button>
+   <button data-clear>{t('Cerrar y borrar','Close and delete')}</button>
+ </div>
+</section>

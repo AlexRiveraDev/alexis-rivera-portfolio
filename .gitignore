@@ -1,0 +1,54 @@
+# Dependencias, compilación y cachés
+node_modules/
+dist/
+.astro/
+.vite/
+.cache/
+.npm/
+*.tsbuildinfo
+.eslintcache
+
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+*.secret
+
+# Pruebas e informes
+playwright-report/
+test-results/
+tests/screenshots/
+coverage/
+
+# Archivos locales y temporales
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+tmp/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Contadores privados de Nexo
+.nexo/
+*.sqlite*
+
+# Base de conocimiento privada de Nexo
+server/private/
+
+# Respaldos y archivos comprimidos
+*.zip
+*.rar
+*.7z
+*.bak

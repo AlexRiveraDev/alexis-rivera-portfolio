@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Results from '../components/Results.astro';
+import Stack from '../components/Stack.astro';
+import Experience from '../components/Experience.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout {locale}>
+  <SiteHeader {locale} />
+  <main id="contenido" tabindex="-1">
+    <Hero {locale} />
+    <Projects {locale} />
+    <Results {locale} />
+    <Stack {locale} />
+    <Experience {locale} />
+  </main>
+  <SiteFooter {locale} />
+</BaseLayout>

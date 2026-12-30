@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { languages, type Locale } from '../data/locales';
+import { siteConfig } from '../data/site';
+import { ui } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { meta: { title, description }, skip } = ui[locale];
+const language = languages[locale];
+const previewMode = import.meta.env.PUBLIC_PREVIEW_MODE !== 'false';
+const site = Astro.site ?? new URL(siteConfig.websiteUrl);
+const canonical = new URL(language.path, site);
+---
+
+<!doctype html>
+<html lang={language.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content={previewMode ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    {Object.values(languages).map(({ lang, path }) => (
+      <link rel="alternate" hreflang={lang} href={new URL(path, site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(languages.en.path, site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={language.ogLocale} />
+    <meta property="og:locale:alternate" content={languages[locale === 'en' ? 'es' : 'en'].ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/robot-alexis.webp', canonical)} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: siteConfig.name,
+      jobTitle: 'Web & Growth Developer',
+      email: `mailto:${siteConfig.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'León',
+        addressRegion: 'Guanajuato',
+        addressCountry: 'MX',
+      },
+      url: canonical.toString(),
+    })} />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#contenido">{skip}</a>
+    <slot />
+  </body>
+</html>

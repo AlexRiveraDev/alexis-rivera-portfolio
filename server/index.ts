@@ -33,6 +33,7 @@ const schema = z.strictObject({
 });
 const mime: Record<string, string> = {
   ".txt": "text/plain",
+  ".xml": "application/xml; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
   ".js": "text/javascript",

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+    <!-- English version -->
+    <url>
+        <loc>https://alex-rivera.com/</loc>
+
+        <xhtml:link
+            rel="alternate"
+            hreflang="en"
+            href="https://alex-rivera.com/" />
+
+        <xhtml:link
+            rel="alternate"
+            hreflang="es-MX"
+            href="https://alex-rivera.com/es/" />
+
+        <xhtml:link
+            rel="alternate"
+            hreflang="x-default"
+            href="https://alex-rivera.com/" />
+    </url>
+
+    <!-- Versión en español -->
+    <url>
+        <loc>https://alex-rivera.com/es/</loc>
+
+        <xhtml:link
+            rel="alternate"
+            hreflang="en"
+            href="https://alex-rivera.com/" />
+
+        <xhtml:link
+            rel="alternate"
+            hreflang="es-MX"
+            href="https://alex-rivera.com/es/" />
+
+        <xhtml:link
+            rel="alternate"
+            hreflang="x-default"
+            href="https://alex-rivera.com/" />
+    </url>
+
+</urlset>

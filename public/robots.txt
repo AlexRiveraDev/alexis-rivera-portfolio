@@ -1,0 +1,11 @@
+# Alexis Rivera | Web & Growth Developer
+# https://alex-rivera.com
+
+User-agent: *
+Allow: /
+
+# API interna de Nexo
+Disallow: /api/nexo/
+
+# XML Sitemap
+Sitemap: https://alex-rivera.com/sitemap.xml
